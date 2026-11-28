@@ -1,6 +1,6 @@
 {
   "source": "https://ollama.com/search?o=newest",
-  "generated": "2026-11-27T14:07:00Z",
+  "generated": "2026-11-28T13:24:08Z",
   "models": [
     {
       "name": "inkling-2-mini",
@@ -11,8 +11,8 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "128K",
-      "updated": "Nov 24, 2026"
+      "pulls": "158.3K",
+      "updated": "Nov 28, 2026"
     },
     {
       "name": "ripple-preview",
@@ -24,7 +24,7 @@
       "sizes": [
         "65b"
       ],
-      "pulls": "154.8K",
+      "pulls": "164.1K",
       "updated": "Nov 9, 2026"
     },
     {
@@ -37,7 +37,7 @@
         "9b",
         "35b"
       ],
-      "pulls": "81.5K",
+      "pulls": "84.1K",
       "updated": "Nov 4, 2026"
     },
     {
@@ -49,7 +49,7 @@
       "sizes": [
         "4b"
       ],
-      "pulls": "63K",
+      "pulls": "64.7K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -63,7 +63,7 @@
       "sizes": [
         "9b"
       ],
-      "pulls": "161K",
+      "pulls": "165.4K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -76,7 +76,7 @@
       "sizes": [
         "1.7b"
       ],
-      "pulls": "127.9K",
+      "pulls": "130K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -90,7 +90,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "62.3K",
+      "pulls": "63.3K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -104,7 +104,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "92.6K",
+      "pulls": "94.1K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -118,7 +118,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "74.1K",
+      "pulls": "75.5K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -133,7 +133,7 @@
         "9b",
         "27b"
       ],
-      "pulls": "138.8K",
+      "pulls": "141.9K",
       "updated": "Oct 30, 2026"
     },
     {
@@ -141,7 +141,7 @@
       "description": "Phonon is Gradium’s text-to-speech family. It turns written text into spoken audio as it generates, making it useful for reading assistant replies, narrating passages, and adding a voice to local apps.",
       "capabilities": [],
       "sizes": [],
-      "pulls": "176.2K",
+      "pulls": "178.3K",
       "updated": "Oct 24, 2026"
     },
     {
@@ -154,7 +154,7 @@
       "sizes": [
         "40b"
       ],
-      "pulls": "122.9K",
+      "pulls": "124.6K",
       "updated": "Oct 22, 2026"
     },
     {
@@ -168,7 +168,7 @@
         "600m",
         "2b"
       ],
-      "pulls": "81.2K",
+      "pulls": "82.6K",
       "updated": "Oct 27, 2026"
     },
     {
@@ -185,7 +185,7 @@
         "9b",
         "27b"
       ],
-      "pulls": "225.9K",
+      "pulls": "229.5K",
       "updated": "Oct 16, 2026"
     }
   ]
