@@ -1,6 +1,6 @@
 {
   "source": "https://ollama.com/search?o=newest",
-  "generated": "2026-11-29T13:39:13Z",
+  "generated": "2026-11-30T15:55:49Z",
   "models": [
     {
       "name": "inkling-2-mini",
@@ -11,7 +11,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "187.4K",
+      "pulls": "212.6K",
       "updated": "Nov 28, 2026"
     },
     {
@@ -24,7 +24,7 @@
       "sizes": [
         "65b"
       ],
-      "pulls": "173.7K",
+      "pulls": "184.6K",
       "updated": "Nov 9, 2026"
     },
     {
@@ -37,7 +37,7 @@
         "9b",
         "35b"
       ],
-      "pulls": "86.7K",
+      "pulls": "89.4K",
       "updated": "Nov 4, 2026"
     },
     {
@@ -49,7 +49,7 @@
       "sizes": [
         "4b"
       ],
-      "pulls": "66.1K",
+      "pulls": "67.6K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -63,7 +63,7 @@
       "sizes": [
         "9b"
       ],
-      "pulls": "170.2K",
+      "pulls": "175.6K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -76,7 +76,7 @@
       "sizes": [
         "1.7b"
       ],
-      "pulls": "132.9K",
+      "pulls": "135.5K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -90,7 +90,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "64.5K",
+      "pulls": "65.7K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -104,7 +104,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "95.8K",
+      "pulls": "97.5K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -118,7 +118,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "77.1K",
+      "pulls": "78.6K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -133,7 +133,7 @@
         "9b",
         "27b"
       ],
-      "pulls": "145.5K",
+      "pulls": "149.1K",
       "updated": "Oct 30, 2026"
     },
     {
@@ -141,7 +141,7 @@
       "description": "Phonon is Gradium’s text-to-speech family. It turns written text into spoken audio as it generates, making it useful for reading assistant replies, narrating passages, and adding a voice to local apps.",
       "capabilities": [],
       "sizes": [],
-      "pulls": "180.4K",
+      "pulls": "182K",
       "updated": "Oct 24, 2026"
     },
     {
@@ -154,7 +154,7 @@
       "sizes": [
         "40b"
       ],
-      "pulls": "126.4K",
+      "pulls": "128.2K",
       "updated": "Oct 22, 2026"
     },
     {
@@ -168,7 +168,7 @@
         "600m",
         "2b"
       ],
-      "pulls": "84.3K",
+      "pulls": "85.7K",
       "updated": "Oct 27, 2026"
     },
     {
@@ -185,7 +185,7 @@
         "9b",
         "27b"
       ],
-      "pulls": "234.3K",
+      "pulls": "238.8K",
       "updated": "Oct 16, 2026"
     }
   ]
