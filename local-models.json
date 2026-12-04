@@ -1,6 +1,6 @@
 {
   "source": "https://ollama.com/search?o=newest",
-  "generated": "2026-12-03T04:05:02Z",
+  "generated": "2026-12-04T05:25:59Z",
   "models": [
     {
       "name": "flint-1.1",
@@ -10,8 +10,37 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "1,419",
+      "pulls": "4,441",
       "updated": "Dec 2, 2026"
+    },
+    {
+      "name": "molmo3",
+      "description": "Ai2's fully open vision-language model, with stronger multi-image, 3D and spatial understanding.",
+      "capabilities": [
+        "vision"
+      ],
+      "sizes": [
+        "4b",
+        "8b"
+      ],
+      "pulls": "416",
+      "updated": "Dec 3, 2026"
+    },
+    {
+      "name": "medgemma2",
+      "description": "Google's most advanced open model for health AI, built for real-world clinical workflows.",
+      "capabilities": [
+        "tools",
+        "vision",
+        "thinking",
+        "audio"
+      ],
+      "sizes": [
+        "e4b",
+        "26b"
+      ],
+      "pulls": "3,023",
+      "updated": "Dec 3, 2026"
     },
     {
       "name": "inkling-2-mini",
@@ -22,7 +51,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "267.5K",
+      "pulls": "288.2K",
       "updated": "Nov 28, 2026"
     },
     {
@@ -35,7 +64,7 @@
       "sizes": [
         "65b"
       ],
-      "pulls": "208.6K",
+      "pulls": "212.3K",
       "updated": "Nov 9, 2026"
     },
     {
@@ -48,7 +77,7 @@
         "9b",
         "35b"
       ],
-      "pulls": "98K",
+      "pulls": "100.2K",
       "updated": "Nov 4, 2026"
     },
     {
@@ -60,7 +89,7 @@
       "sizes": [
         "4b"
       ],
-      "pulls": "70.8K",
+      "pulls": "71.9K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -74,7 +103,7 @@
       "sizes": [
         "9b"
       ],
-      "pulls": "194.5K",
+      "pulls": "203.9K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -87,7 +116,7 @@
       "sizes": [
         "1.7b"
       ],
-      "pulls": "141.3K",
+      "pulls": "143.9K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -101,7 +130,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "68.6K",
+      "pulls": "69.8K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -115,7 +144,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "101.3K",
+      "pulls": "102.7K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -129,7 +158,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "81.9K",
+      "pulls": "83.1K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -144,7 +173,7 @@
         "9b",
         "27b"
       ],
-      "pulls": "157.4K",
+      "pulls": "161K",
       "updated": "Oct 30, 2026"
     },
     {
@@ -152,52 +181,8 @@
       "description": "Phonon is Gradium’s text-to-speech family. It turns written text into spoken audio as it generates, making it useful for reading assistant replies, narrating passages, and adding a voice to local apps.",
       "capabilities": [],
       "sizes": [],
-      "pulls": "185.8K",
+      "pulls": "187.4K",
       "updated": "Oct 24, 2026"
-    },
-    {
-      "name": "flint",
-      "description": "Flint is a 39.8 billion-parameter mixture-of-experts model from Recursive, built for coding agents.",
-      "capabilities": [
-        "tools",
-        "thinking"
-      ],
-      "sizes": [
-        "40b"
-      ],
-      "pulls": "132.6K",
-      "updated": "Oct 22, 2026"
-    },
-    {
-      "name": "d1-omni",
-      "description": "d1-omni is a multimodal 600M decision model from Liquid AI",
-      "capabilities": [
-        "vision",
-        "audio"
-      ],
-      "sizes": [
-        "600m",
-        "2b"
-      ],
-      "pulls": "89.6K",
-      "updated": "Oct 27, 2026"
-    },
-    {
-      "name": "bonsai-2",
-      "description": "Bonsai 2 from Prism ML is a family of vision models built for ternary weights – smaller models with close to full-precision quality.",
-      "capabilities": [
-        "tools",
-        "vision",
-        "thinking"
-      ],
-      "sizes": [
-        "2b",
-        "4b",
-        "9b",
-        "27b"
-      ],
-      "pulls": "249.5K",
-      "updated": "Oct 16, 2026"
     }
   ]
 }
