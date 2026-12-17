@@ -1,7 +1,27 @@
 {
   "source": "https://ollama.com/search?o=newest",
-  "generated": "2026-12-16T15:31:13Z",
+  "generated": "2026-12-17T11:09:26Z",
   "models": [
+    {
+      "name": "nemotron-3.5-decision",
+      "description": "NVIDIA's open 8B decision model returns choices, yes/no probabilities, and scores for the questions you supply",
+      "capabilities": [],
+      "sizes": [
+        "8b"
+      ],
+      "pulls": "2,970",
+      "updated": "Dec 16, 2026"
+    },
+    {
+      "name": "clef-2",
+      "description": "Cloudflare's multimodal decision model that turns text, JSON and images into choices, yes/no probabilities and scores.",
+      "capabilities": [
+        "vision"
+      ],
+      "sizes": [],
+      "pulls": "574",
+      "updated": "Dec 12, 2026"
+    },
     {
       "name": "flint-1.1",
       "description": "Recursive's mixture-of-experts model for coding agents, with 39.8B total parameters, about 2.5B active per token, and a 256K context window.",
@@ -10,7 +30,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "35.1K",
+      "pulls": "36.7K",
       "updated": "Dec 2, 2026"
     },
     {
@@ -23,7 +43,7 @@
         "4b",
         "8b"
       ],
-      "pulls": "85K",
+      "pulls": "93K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -39,7 +59,7 @@
         "e4b",
         "26b"
       ],
-      "pulls": "62K",
+      "pulls": "65K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -51,8 +71,20 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "523K",
+      "pulls": "536.7K",
       "updated": "Dec 15, 2026"
+    },
+    {
+      "name": "d3.1-nano",
+      "description": "A 2.2B decision model from Semantic Router Labs that answers multiple-choice, yes-or-no and rating questions about text and images.",
+      "capabilities": [
+        "vision"
+      ],
+      "sizes": [
+        "2b"
+      ],
+      "pulls": "582",
+      "updated": "Dec 14, 2026"
     },
     {
       "name": "ripple-preview",
@@ -64,7 +96,7 @@
       "sizes": [
         "65b"
       ],
-      "pulls": "232.1K",
+      "pulls": "233.4K",
       "updated": "Nov 9, 2026"
     },
     {
@@ -77,7 +109,7 @@
         "9b",
         "35b"
       ],
-      "pulls": "125.6K",
+      "pulls": "127.3K",
       "updated": "Nov 4, 2026"
     },
     {
@@ -89,7 +121,7 @@
       "sizes": [
         "4b"
       ],
-      "pulls": "87K",
+      "pulls": "88.2K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -103,7 +135,7 @@
       "sizes": [
         "9b"
       ],
-      "pulls": "243.2K",
+      "pulls": "246.1K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -116,7 +148,7 @@
       "sizes": [
         "1.7b"
       ],
-      "pulls": "176.7K",
+      "pulls": "178.7K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -130,7 +162,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "86.5K",
+      "pulls": "87.5K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -144,7 +176,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "123K",
+      "pulls": "124.4K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -158,31 +190,8 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "103.6K",
+      "pulls": "105K",
       "updated": "Oct 29, 2026"
-    },
-    {
-      "name": "d3",
-      "description": "Turn text, structured data, and images into scored choices, yes/no answers, and ratings.",
-      "capabilities": [
-        "vision"
-      ],
-      "sizes": [
-        "2b",
-        "4b",
-        "9b",
-        "27b"
-      ],
-      "pulls": "224.9K",
-      "updated": "Oct 30, 2026"
-    },
-    {
-      "name": "phonon",
-      "description": "Phonon is Gradium’s text-to-speech family. It turns written text into spoken audio as it generates, making it useful for reading assistant replies, narrating passages, and adding a voice to local apps.",
-      "capabilities": [],
-      "sizes": [],
-      "pulls": "209.5K",
-      "updated": "Oct 24, 2026"
     }
   ]
 }
