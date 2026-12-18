@@ -1,7 +1,22 @@
 {
   "source": "https://ollama.com/search?o=newest",
-  "generated": "2026-12-17T11:09:26Z",
+  "generated": "2026-12-18T10:41:44Z",
   "models": [
+    {
+      "name": "molmoweb2",
+      "description": "Ai2's open browser agents, in four sizes from 2B to 27B, that complete tasks on websites by reading screenshots.",
+      "capabilities": [
+        "vision"
+      ],
+      "sizes": [
+        "2b",
+        "4b",
+        "9b",
+        "27b"
+      ],
+      "pulls": "2,129",
+      "updated": "Dec 17, 2026"
+    },
     {
       "name": "nemotron-3.5-decision",
       "description": "NVIDIA's open 8B decision model returns choices, yes/no probabilities, and scores for the questions you supply",
@@ -9,18 +24,8 @@
       "sizes": [
         "8b"
       ],
-      "pulls": "2,970",
+      "pulls": "13.3K",
       "updated": "Dec 16, 2026"
-    },
-    {
-      "name": "clef-2",
-      "description": "Cloudflare's multimodal decision model that turns text, JSON and images into choices, yes/no probabilities and scores.",
-      "capabilities": [
-        "vision"
-      ],
-      "sizes": [],
-      "pulls": "574",
-      "updated": "Dec 12, 2026"
     },
     {
       "name": "flint-1.1",
@@ -30,7 +35,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "36.7K",
+      "pulls": "38.7K",
       "updated": "Dec 2, 2026"
     },
     {
@@ -43,8 +48,22 @@
         "4b",
         "8b"
       ],
-      "pulls": "93K",
+      "pulls": "102.7K",
       "updated": "Dec 3, 2026"
+    },
+    {
+      "name": "embeddinggemma-biomed",
+      "description": "Google DeepMind’s open embedding model for medical text and images, built on EmbeddingGemma 2 and designed to run on hardware you control.",
+      "capabilities": [
+        "vision",
+        "embedding",
+        "audio"
+      ],
+      "sizes": [
+        "740m"
+      ],
+      "pulls": "1,851",
+      "updated": "Dec 15, 2026"
     },
     {
       "name": "medgemma2",
@@ -59,7 +78,7 @@
         "e4b",
         "26b"
       ],
-      "pulls": "65K",
+      "pulls": "68.8K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -71,7 +90,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "536.7K",
+      "pulls": "560.7K",
       "updated": "Dec 15, 2026"
     },
     {
@@ -83,7 +102,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "582",
+      "pulls": "2,343",
       "updated": "Dec 14, 2026"
     },
     {
@@ -96,7 +115,7 @@
       "sizes": [
         "65b"
       ],
-      "pulls": "233.4K",
+      "pulls": "235.1K",
       "updated": "Nov 9, 2026"
     },
     {
@@ -109,7 +128,7 @@
         "9b",
         "35b"
       ],
-      "pulls": "127.3K",
+      "pulls": "129.3K",
       "updated": "Nov 4, 2026"
     },
     {
@@ -121,7 +140,7 @@
       "sizes": [
         "4b"
       ],
-      "pulls": "88.2K",
+      "pulls": "89.5K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -135,7 +154,7 @@
       "sizes": [
         "9b"
       ],
-      "pulls": "246.1K",
+      "pulls": "253.3K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -148,7 +167,7 @@
       "sizes": [
         "1.7b"
       ],
-      "pulls": "178.7K",
+      "pulls": "181.3K",
       "updated": "Oct 29, 2026"
     },
     {
@@ -162,35 +181,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "87.5K",
-      "updated": "Oct 29, 2026"
-    },
-    {
-      "name": "lfm3-omni",
-      "description": "a single end-to-end model that understands text, images, video and audio, and answers in text and speech",
-      "capabilities": [
-        "tools",
-        "vision",
-        "audio"
-      ],
-      "sizes": [
-        "2b"
-      ],
-      "pulls": "124.4K",
-      "updated": "Oct 29, 2026"
-    },
-    {
-      "name": "lfm3-vl",
-      "description": "LFM3-VL-2B is a vision-language model for on-device visual understanding.",
-      "capabilities": [
-        "tools",
-        "vision",
-        "thinking"
-      ],
-      "sizes": [
-        "2b"
-      ],
-      "pulls": "105K",
+      "pulls": "88.8K",
       "updated": "Oct 29, 2026"
     }
   ]
