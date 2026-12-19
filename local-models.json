@@ -1,7 +1,21 @@
 {
   "source": "https://ollama.com/search?o=newest",
-  "generated": "2026-12-18T10:41:44Z",
+  "generated": "2026-12-19T10:13:40Z",
   "models": [
+    {
+      "name": "muse-glimmer-1.5",
+      "description": "Meta's open model for coding and agents that runs on a single 24 GB GPU or a 32 GB Mac, with image input and a 1M-token context.",
+      "capabilities": [
+        "tools",
+        "vision",
+        "thinking"
+      ],
+      "sizes": [
+        "30b"
+      ],
+      "pulls": "621",
+      "updated": "Dec 19, 2026"
+    },
     {
       "name": "molmoweb2",
       "description": "Ai2's open browser agents, in four sizes from 2B to 27B, that complete tasks on websites by reading screenshots.",
@@ -14,7 +28,7 @@
         "9b",
         "27b"
       ],
-      "pulls": "2,129",
+      "pulls": "6,488",
       "updated": "Dec 17, 2026"
     },
     {
@@ -24,7 +38,7 @@
       "sizes": [
         "8b"
       ],
-      "pulls": "13.3K",
+      "pulls": "17.6K",
       "updated": "Dec 16, 2026"
     },
     {
@@ -35,7 +49,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "38.7K",
+      "pulls": "40.5K",
       "updated": "Dec 2, 2026"
     },
     {
@@ -48,7 +62,7 @@
         "4b",
         "8b"
       ],
-      "pulls": "102.7K",
+      "pulls": "112.4K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -62,7 +76,7 @@
       "sizes": [
         "740m"
       ],
-      "pulls": "1,851",
+      "pulls": "4,378",
       "updated": "Dec 15, 2026"
     },
     {
@@ -78,7 +92,7 @@
         "e4b",
         "26b"
       ],
-      "pulls": "68.8K",
+      "pulls": "72.6K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -90,7 +104,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "560.7K",
+      "pulls": "583.2K",
       "updated": "Dec 15, 2026"
     },
     {
@@ -102,7 +116,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "2,343",
+      "pulls": "4,149",
       "updated": "Dec 14, 2026"
     },
     {
@@ -115,7 +129,7 @@
       "sizes": [
         "65b"
       ],
-      "pulls": "235.1K",
+      "pulls": "236.8K",
       "updated": "Nov 9, 2026"
     },
     {
@@ -128,7 +142,7 @@
         "9b",
         "35b"
       ],
-      "pulls": "129.3K",
+      "pulls": "131.5K",
       "updated": "Nov 4, 2026"
     },
     {
@@ -140,7 +154,7 @@
       "sizes": [
         "4b"
       ],
-      "pulls": "89.5K",
+      "pulls": "90.9K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -154,7 +168,7 @@
       "sizes": [
         "9b"
       ],
-      "pulls": "253.3K",
+      "pulls": "259K",
       "updated": "Nov 3, 2026"
     },
     {
@@ -167,21 +181,7 @@
       "sizes": [
         "1.7b"
       ],
-      "pulls": "181.3K",
-      "updated": "Oct 29, 2026"
-    },
-    {
-      "name": "lfm3-audio",
-      "description": "LFM3-Audio-2B is a compact, fully featured audio model.",
-      "capabilities": [
-        "tools",
-        "vision",
-        "audio"
-      ],
-      "sizes": [
-        "2b"
-      ],
-      "pulls": "88.8K",
+      "pulls": "183.9K",
       "updated": "Oct 29, 2026"
     }
   ]
