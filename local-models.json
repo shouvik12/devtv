@@ -1,6 +1,6 @@
 {
   "source": "https://ollama.com/search?o=newest",
-  "generated": "2026-12-19T10:13:40Z",
+  "generated": "2026-12-20T10:18:04Z",
   "models": [
     {
       "name": "muse-glimmer-1.5",
@@ -13,7 +13,29 @@
       "sizes": [
         "30b"
       ],
-      "pulls": "621",
+      "pulls": "27K",
+      "updated": "Dec 19, 2026"
+    },
+    {
+      "name": "mistral-5-flash",
+      "description": "Mistral's 422B open-weight model for agentic and coding work, with 24.1B active parameters, a 1M-token context and text and image input.",
+      "capabilities": [
+        "tools",
+        "thinking"
+      ],
+      "sizes": [],
+      "pulls": "1,562",
+      "updated": "Dec 19, 2026"
+    },
+    {
+      "name": "mistral-5-nano",
+      "description": "Mistral's 95B open-weight model with 6.7B active parameters, a 1M-token context and text and image input.",
+      "capabilities": [
+        "tools",
+        "thinking"
+      ],
+      "sizes": [],
+      "pulls": "3,045",
       "updated": "Dec 19, 2026"
     },
     {
@@ -28,7 +50,7 @@
         "9b",
         "27b"
       ],
-      "pulls": "6,488",
+      "pulls": "10.9K",
       "updated": "Dec 17, 2026"
     },
     {
@@ -38,7 +60,7 @@
       "sizes": [
         "8b"
       ],
-      "pulls": "17.6K",
+      "pulls": "25K",
       "updated": "Dec 16, 2026"
     },
     {
@@ -49,7 +71,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "40.5K",
+      "pulls": "42.8K",
       "updated": "Dec 2, 2026"
     },
     {
@@ -62,7 +84,7 @@
         "4b",
         "8b"
       ],
-      "pulls": "112.4K",
+      "pulls": "122.3K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -76,7 +98,7 @@
       "sizes": [
         "740m"
       ],
-      "pulls": "4,378",
+      "pulls": "7,063",
       "updated": "Dec 15, 2026"
     },
     {
@@ -92,7 +114,7 @@
         "e4b",
         "26b"
       ],
-      "pulls": "72.6K",
+      "pulls": "77.1K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -104,7 +126,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "583.2K",
+      "pulls": "592.2K",
       "updated": "Dec 15, 2026"
     },
     {
@@ -116,7 +138,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "4,149",
+      "pulls": "6,096",
       "updated": "Dec 14, 2026"
     },
     {
@@ -129,7 +151,7 @@
       "sizes": [
         "65b"
       ],
-      "pulls": "236.8K",
+      "pulls": "238.8K",
       "updated": "Nov 9, 2026"
     },
     {
@@ -142,7 +164,7 @@
         "9b",
         "35b"
       ],
-      "pulls": "131.5K",
+      "pulls": "133.8K",
       "updated": "Nov 4, 2026"
     },
     {
@@ -154,35 +176,8 @@
       "sizes": [
         "4b"
       ],
-      "pulls": "90.9K",
+      "pulls": "92.6K",
       "updated": "Nov 3, 2026"
-    },
-    {
-      "name": "mimo-v2.6",
-      "description": "MiMo-V2.6-Distill-Qwen-9B is Xiaomi MiMo’s 9B model for code and agent workflows",
-      "capabilities": [
-        "tools",
-        "vision",
-        "thinking"
-      ],
-      "sizes": [
-        "9b"
-      ],
-      "pulls": "259K",
-      "updated": "Nov 3, 2026"
-    },
-    {
-      "name": "lfm3",
-      "description": "LFM3-1.7B is a tri-hybrid model for local agents and specialized applications.",
-      "capabilities": [
-        "tools",
-        "thinking"
-      ],
-      "sizes": [
-        "1.7b"
-      ],
-      "pulls": "183.9K",
-      "updated": "Oct 29, 2026"
     }
   ]
 }
