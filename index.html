@@ -3521,6 +3521,7 @@ const AD_BREAKS = [
 // DEV·TV's own ads. They run in the same break slot as the fake ads, every other break,
 // alternating, and (unlike the fake ones) their button does something.
 const HOUSE_ADS = [
+  { brand: "nibfolk", logo: "\u{1F43E}", tag: "FROM THE CREATOR\u2019S CORNER", tagShort: "CREATOR", slogan: "Little creatures. Useful jobs.", body: "Six free developer tools that run in your browser tab. Mask private details in a log before you paste it into an AI chat, see what changed between two files, or check a repo before you push. Nothing you paste gets uploaded.", image: "assets/nibfolk-ad.svg", imageAlt: "The six nibfolk creatures: one hides, one cleans, one fits, one compares, one checks, one sorts", offer: "6 FREE DEV TOOLS", cta: "OPEN NIBFOLK", bg: "#25231F", accent: "#FFD251", ink: "#FFF7DA", seconds: 10, action: "nibfolk" },
   { brand: "Samestate", logo: "\u{1F4F1}", tag: "FROM THE CREATOR\u2019S CORNER", tagShort: "CREATOR", slogan: "One interaction. Every device.", body: "Open your site on phones, tablets, laptops and big displays side by side. Click a menu on one and the same state opens on all of them, and Samestate flags what breaks between them: text, images, spacing, navigation.", offer: "FREE ON CHROME", cta: "ADD TO CHROME", bg: "#0B1F3A", accent: "#7DD3FC", ink: "#EAF6FF", seconds: 10, action: "samestate" },
   { brand: "Build DEV\u00B7TV", logo: "\u{1F6E0}", slogan: "Help build the next, stronger DEV\u00B7TV.", body: "DEV\u00B7TV is free and open source, and the next release is being planned in the open. Bring an idea, a fix or a new channel, and get credited on air.", offer: "HELP WANTED", cta: "CONTRIBUTE ON GITHUB", bg: "#10241c", accent: "#7ee0a8", ink: "#eafaf1", seconds: 10, action: "contribute" },
   { brand: "Spotlight", logo: "\u{1F526}", slogan: "Your project. On TV.", body: "Built something developers should see? Get it featured on the Spotlight channel. It's free.", offer: "FREE!", cta: "SUBMIT YOUR PROJECT", bg: "#1e1b4b", accent: "#fde68a", ink: "#ffffff", seconds: 9, action: "submit" },
@@ -3535,6 +3536,7 @@ const LEANTEXT_URL = "https://github.com/shouvik12/leantext";
 const LIVING_CANVAS_URL = "https://github.com/shouvik12/living-canvas";
 const RELIT_URL = "https://github.com/shouvik12/relit";
 const SAMESTATE_URL = "https://chromewebstore.google.com/detail/samestate/fclklobjcdojompoloogenjhgijlkpha";
+const NIBFOLK_URL = "https://shouvik12.github.io/nibfolk/";
 let adCount = 0, houseIdx = 0;
 
 const AD_BREAK_SECONDS = 6;
@@ -3582,6 +3584,7 @@ function showAdBreak() {
       else if (ad.action === "livingcanvas") window.open(LIVING_CANVAS_URL, "_blank", "noopener");
       else if (ad.action === "relit") window.open(RELIT_URL, "_blank", "noopener");
       else if (ad.action === "samestate") window.open(SAMESTATE_URL, "_blank", "noopener");
+      else if (ad.action === "nibfolk") window.open(NIBFOLK_URL, "_blank", "noopener");
     };
   } else {
     ctaEl.style.cursor = "";
