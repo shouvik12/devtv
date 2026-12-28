@@ -168,6 +168,23 @@
       ],
       "video": "",
       "added": "2026-10-28"
+    },
+    {
+      "id": "droprouter",
+      "project": "DropRouter",
+      "tagline": "Compare model costs for the same token budget before choosing an API.",
+      "description": "Suppose your app handles 10,000 requests a month, each averaging 800 input tokens and 120 output tokens. Open the calculator to see the cost of that workload across text models, then change the totals to match your app. Estimates use public, uncached DropRouter rates. Caching, tools, long contexts and fallback routes can change the bill. The calculator is free and needs no key. Running models through the gateway uses prepaid credit. DropRouter is independent and routes requests through third-party suppliers.",
+      "by": "DropRouter team",
+      "link": "https://droprouter.com/llm-cost-calculator?utm_source=devtv#tokens-in=8000000&tokens-out=1200000",
+      "tags": [
+        "ai",
+        "llm",
+        "api",
+        "pricing",
+        "developer-tools"
+      ],
+      "video": "",
+      "added": "2026-12-28"
     }
   ],
   "note": "Sorting through submissions"
