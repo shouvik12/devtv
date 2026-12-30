@@ -1,6 +1,6 @@
 {
   "source": "https://ollama.com/search?o=newest",
-  "generated": "2026-12-29T12:54:26Z",
+  "generated": "2026-12-30T12:05:50Z",
   "models": [
     {
       "name": "muse-glimmer-1.5",
@@ -13,7 +13,7 @@
       "sizes": [
         "30b"
       ],
-      "pulls": "272.9K",
+      "pulls": "322.8K",
       "updated": "Dec 19, 2026"
     },
     {
@@ -24,7 +24,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "28.3K",
+      "pulls": "31.1K",
       "updated": "Dec 19, 2026"
     },
     {
@@ -35,7 +35,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "94.3K",
+      "pulls": "107.5K",
       "updated": "Dec 19, 2026"
     },
     {
@@ -50,7 +50,7 @@
         "9b",
         "27b"
       ],
-      "pulls": "47.4K",
+      "pulls": "52.5K",
       "updated": "Dec 17, 2026"
     },
     {
@@ -60,7 +60,7 @@
       "sizes": [
         "8b"
       ],
-      "pulls": "54K",
+      "pulls": "56.3K",
       "updated": "Dec 16, 2026"
     },
     {
@@ -71,7 +71,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "69.4K",
+      "pulls": "72.5K",
       "updated": "Dec 2, 2026"
     },
     {
@@ -84,7 +84,7 @@
         "4b",
         "8b"
       ],
-      "pulls": "151.5K",
+      "pulls": "153.8K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -98,7 +98,7 @@
       "sizes": [
         "740m"
       ],
-      "pulls": "28.3K",
+      "pulls": "30.6K",
       "updated": "Dec 15, 2026"
     },
     {
@@ -114,7 +114,7 @@
         "e4b",
         "26b"
       ],
-      "pulls": "118K",
+      "pulls": "122.9K",
       "updated": "Dec 3, 2026"
     },
     {
@@ -126,7 +126,7 @@
         "thinking"
       ],
       "sizes": [],
-      "pulls": "694.3K",
+      "pulls": "703.4K",
       "updated": "Dec 15, 2026"
     },
     {
@@ -138,7 +138,7 @@
       "sizes": [
         "2b"
       ],
-      "pulls": "22.7K",
+      "pulls": "24.4K",
       "updated": "Dec 14, 2026"
     },
     {
@@ -151,7 +151,7 @@
       "sizes": [
         "65b"
       ],
-      "pulls": "257.7K",
+      "pulls": "259.7K",
       "updated": "Nov 9, 2026"
     },
     {
@@ -164,7 +164,7 @@
         "9b",
         "35b"
       ],
-      "pulls": "155.2K",
+      "pulls": "157.5K",
       "updated": "Nov 4, 2026"
     },
     {
@@ -176,7 +176,7 @@
       "sizes": [
         "4b"
       ],
-      "pulls": "106.2K",
+      "pulls": "107.6K",
       "updated": "Nov 3, 2026"
     }
   ]
