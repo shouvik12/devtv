@@ -982,6 +982,135 @@ html[data-fx="twinkle"] body::before, html[data-fx="twinkle"] #screen::before { 
 html[data-fx="beam"] body::before, html[data-fx="beam"] #screen::before { background: conic-gradient(from calc(var(--sw) + 166deg) at 50% -8%, transparent 0deg, color-mix(in srgb, var(--ch) 36%, transparent) 14deg, transparent 28deg, transparent 360deg), radial-gradient(ellipse 60% 40% at 50% 0%, color-mix(in srgb, var(--ch) 22%, transparent), transparent 70%); animation: fxBeam 6s ease-in-out infinite alternate; }
 @keyframes fxBeam { from { --sw: -16deg; } to { --sw: 16deg; } }
 @media (prefers-reduced-motion: reduce) { body::before, #screen::before { animation: none !important; } }
+
+/* 2026 REWIND: the year in developer news, played as a videotape. The picture turns the soft colours of dusk on the
+   last evening of the year, the month is set in on-screen-display type, and a tape rail shows where in the year you are. */
+#screen.rw { background: #e3d5ea; --rw-ink: #2d2747; --rw-soft: #4d4569; --rw-dim: #595175; --rw-berry: #8c2f5b; --rw-line: rgba(61,50,96,0.22); }
+#screen.rw::before { display: none; }
+#screen.rw #content { background: linear-gradient(172deg, #cdd3f0 0%, #e2d5eb 48%, #f7dccf 100%); }
+#screen.rw .vignette { box-shadow: inset 0 0 70px rgba(94,70,120,0.20); }
+#screen.rw .scanlines { background-image: repeating-linear-gradient(0deg, rgba(80,60,110,0.055) 0 1px, transparent 1px 3px); }
+#screen.rw #story-dots { display: none !important; }
+#screen.rw #live-text { color: var(--rw-soft) !important; }
+#screen.rw #speed-badge { color: var(--rw-soft) !important; border-color: var(--rw-line) !important; }
+#screen.rw #ch-bug { border-color: var(--rw-soft); background: rgba(255,255,255,0.42); }
+#screen.rw #ch-bug #ch-num, #screen.rw #ch-bug #ch-name { color: var(--rw-ink) !important; }
+#screen.rw #body-area { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 12px; }
+#screen.rw #now-next-later { border-top-color: var(--rw-line) !important; }
+#screen.rw #now-next-later span { color: var(--rw-soft) !important; }
+#screen.rw #now-next-later > div { min-width: 0; }
+#screen.rw #now-next-later > div:first-child { display: none !important; }   /* the headline above already says it */
+#screen.rw #live-dot { background: var(--rw-berry) !important; box-shadow: none !important; }
+#screen.rw #progress-bar { background: var(--rw-berry) !important; }
+#screen.rw #now-next-later > div > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#screen.rw #ticker { color: var(--rw-dim) !important; }
+#screen.rw .ticker-tag { color: var(--rw-ink) !important; }
+#screen.rw #content > div:has(> #ticker) { border-top-color: var(--rw-line) !important; }
+#screen.rw #content > div:has(> #progress-bar) { background: var(--rw-line) !important; }
+.rw-osd { font-family: 'VT323', 'Courier New', monospace; font-weight: 400; }
+.rw-rail { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; flex-shrink: 0; }
+.rw-mo { padding: 7px 0 0; border: 0; background: none; color: var(--rw-dim); text-align: left; font-size: clamp(16px, 1.75vw, 20px); line-height: 1; cursor: pointer; position: relative; }
+.rw-mo::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 2px; background: var(--rw-line); }
+.rw-mo.done::before { background: #83759f; }
+.rw-mo.on { color: var(--rw-berry); }
+.rw-mo.on::before { background: linear-gradient(90deg, var(--rw-berry) var(--part, 100%), rgba(140,47,91,0.28) var(--part, 100%)); }   /* fills as you move through the month */
+.rw-mo:hover { color: var(--rw-ink); }
+.rw-mo:focus-visible { outline: 2px solid var(--rw-berry); outline-offset: 2px; }
+.rw-mo .s { display: none; }
+.rw-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.rw-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.rw-date { color: var(--rw-berry); font-size: clamp(48px, 10.5vw, 128px); line-height: 0.72; letter-spacing: 0; white-space: nowrap; text-shadow: 3px 0 0 rgba(255,150,130,0.55), -3px 0 0 rgba(110,150,230,0.42); }
+.rw-clock { color: var(--rw-ink); font-size: clamp(16px, 2.1vw, 24px); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rw-clock:empty { display: none; }
+.rw-title { font-weight: 700; font-size: var(--fs-title); line-height: 1.16; letter-spacing: -0.01em; color: var(--rw-ink); margin-top: 14px; max-width: 24em; text-wrap: balance; }
+.rw-what { font-size: var(--fs-line2); line-height: 1.45; color: var(--rw-soft); max-width: 44em; margin-top: 10px; }
+.rw-hint { display: inline-flex; align-self: flex-start; margin-top: 14px; padding: 6px 12px; border: 1px solid var(--rw-berry); border-radius: 4px; color: var(--rw-berry); font-size: clamp(16px, 1.7vw, 19px); line-height: 1; background: none; cursor: pointer; }
+.rw-hint:hover { background: var(--rw-berry); color: #fff; }
+.rw-hint:focus-visible { outline: 2px solid var(--rw-ink); outline-offset: 2px; }
+.rw-body.quiet .rw-date { color: var(--rw-ink); text-shadow: none; }
+.rw-body.quiet .rw-title { margin-top: 22px; }
+#tv.is-fullscreen .rw-date { font-size: clamp(48px, min(9vw, 15vh), 170px); }
+#tv.is-fullscreen .rw-title { font-size: min(var(--fs-title), 6vh); }
+#tv.is-fullscreen .rw-mo { font-size: clamp(17px, 1.9vw, 36px); }
+#tv.is-fullscreen .rw-hint, #tv.is-fullscreen .rw-clock { font-size: clamp(18px, 1.9vw, 36px); }
+/* The score: a small switch in the screen's top right corner. */
+#rw-sound { display: none; }
+#screen.rw #rw-sound { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid var(--rw-line); border-radius: 4px; background: rgba(255,255,255,0.42); color: var(--rw-ink); font-size: clamp(16px, 1.7vw, 19px); line-height: 1; white-space: nowrap; cursor: pointer; }
+#rw-sound:hover { background: rgba(255,255,255,0.75); }
+#rw-sound:focus-visible { outline: 2px solid var(--rw-berry); outline-offset: 2px; }
+#rw-sound .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+#rw-sound .eq i { width: 3px; height: 3px; background: var(--rw-berry); }
+#rw-sound.playing .eq i { animation: rwEq 1.1s ease-in-out infinite alternate; }
+#rw-sound.playing .eq i:nth-child(2) { animation-duration: 0.8s; animation-delay: -0.4s; }
+#rw-sound.playing .eq i:nth-child(3) { animation-duration: 1.4s; animation-delay: -0.7s; }
+@keyframes rwEq { from { height: 3px; } to { height: 12px; } }
+/* Thumbs: the month keys and the sound switch look small but take taps from a taller area around them. */
+.rw-mo, #rw-sound, .rw-hint { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) {
+  #rw-sound { position: relative; }
+  #rw-sound::after { content: ""; position: absolute; inset: -9px -8px -7px; }
+  .rw-mo::after { content: ""; position: absolute; inset: -6px -1px -12px; }
+}
+/* The rewind itself, on the opening card: tearing bands while the months run backwards. */
+.rw-tear { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.rw-tear i { position: absolute; left: 0; right: 0; height: 9%; background: repeating-linear-gradient(0deg, rgba(140,47,91,0.30) 0 1px, rgba(255,255,255,0.35) 1px 3px, transparent 3px 5px); animation: rwTear 0.5s linear infinite; }
+.rw-tear i:nth-child(2) { height: 4%; animation-duration: 0.37s; animation-delay: -0.2s; }
+.rw-tear i:nth-child(3) { height: 6%; animation-duration: 0.61s; animation-delay: -0.4s; }
+@keyframes rwTear { from { top: 104%; } to { top: -12%; } }
+.rw-cut { animation: rwCut 0.28s steps(4) both; }
+@keyframes rwCut { 0% { transform: translateX(-14px) skewX(-6deg); opacity: 0.35; } 50% { transform: translateX(8px) skewX(3deg); } 100% { transform: none; opacity: 1; } }
+@media (max-width: 640px) {
+  #screen.rw #body-area { margin-top: 8px; }
+  #screen.rw #live-text { display: none; }
+  #screen.rw #ch-bug { margin-left: 0; }
+  #screen.rw #rw-sound { font-size: 16px; padding: 4px 8px; min-height: 28px; }
+  .rw-rail { gap: 2px; }
+  .rw-mo { font-size: 17px; text-align: center; min-height: 26px; }
+  .rw-mo .l { display: none; } .rw-mo .s { display: inline; }
+  .rw-date { font-size: 54px; }
+  .rw-title { margin-top: 8px; line-height: 1.14; }
+  .rw-what { margin-top: 6px; line-height: 1.36; }
+  .rw-hint { display: none; }
+  .rw-clock { font-size: 15px; }
+  .rw-body.quiet .rw-date, #tv.is-fullscreen .rw-body.quiet .rw-date { font-size: 40px; }
+  .rw-body.quiet .rw-title { margin-top: 14px; }
+  /* The rail already shows where you are, so phones give the NEXT line's room to the story, and the picture stands a little taller. */
+  #screen.rw #now-next-later { display: none !important; }
+  #screen.rw:not(.reading) { aspect-ratio: 8 / 9; }
+}
+@media (max-width: 370px) { .rw-what { font-size: 13px; } .rw-title { font-size: 19px; } .rw-body.quiet .rw-date { font-size: 36px; } }
+@media (max-width: 340px) { #screen.rw #rw-sound { font-size: 14px; padding: 4px 6px; } #rw-sound .eq { display: none; } #screen.rw:not(.reading) { aspect-ratio: 4 / 5; } .rw-date { font-size: 41px; } .rw-body.quiet .rw-date { font-size: 30px; } .rw-clock { font-size: 14px; } .rw-what { font-size: 12.5px; } .rw-title { font-size: 16px; } }
+/* Fullscreen on a small laptop: short but wide. */
+@media (max-height: 780px) and (min-width: 641px) { #tv.is-fullscreen .rw-date { font-size: clamp(44px, 11vh, 90px); } #tv.is-fullscreen .rw-hint { display: none; } }
+/* Fullscreen on a phone held sideways: the picture is only about 180px tall, so the ticker steps aside and the type steps down. */
+@media (max-height: 480px) and (orientation: landscape) {
+  #tv.is-fullscreen #screen.rw #content { padding: 8px 16px; }
+  #tv.is-fullscreen #screen.rw #content > div:has(> #ticker) { display: none; }
+  #tv.is-fullscreen #screen.rw #rw-sound { font-size: 15px; padding: 3px 8px; min-height: 0; }
+  #tv.is-fullscreen .rw-date, #tv.is-fullscreen .rw-body.quiet .rw-date { font-size: clamp(30px, 11vh, 44px); }
+  #tv.is-fullscreen .rw-title, #tv.is-fullscreen .rw-body.quiet .rw-title { font-size: clamp(17px, 5.4vh, 21px); margin-top: 7px; max-width: none; }
+  #tv.is-fullscreen .rw-what { font-size: clamp(12.5px, 4vh, 14px); margin-top: 3px; max-width: none; line-height: 1.32; }
+  #tv.is-fullscreen .rw-hint { display: none; }
+  #tv.is-fullscreen .rw-mo { font-size: 14px; padding-top: 5px; min-height: 0; }
+  #tv.is-fullscreen .rw-clock { font-size: 16px; }
+  #tv.is-fullscreen #screen.rw #body-area { margin-top: 5px; }
+  #screen.rw #now-next-later { display: none !important; }
+}
+/* Midnight on New Year's Eve: the last ten seconds, then 2027. */
+#rw-midnight { position: absolute; inset: 0; z-index: 9; background: linear-gradient(180deg, #54497a 0%, #86658f 52%, #d39f9f 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; border: 0; padding: 16px; width: 100%; color: #fff; }
+#rw-midnight canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#rw-midnight .big { position: relative; font-size: clamp(120px, 26vw, 300px); line-height: 0.8; color: #fff3df; text-shadow: 6px 0 0 rgba(255,150,130,0.45), -6px 0 0 rgba(120,170,255,0.4); }
+#rw-midnight .say { position: relative; margin-top: 18px; font-size: clamp(22px, 3.4vw, 40px); line-height: 1.05; }
+#rw-midnight .cmd { position: relative; margin-top: 8px; font-size: clamp(17px, 2.1vw, 24px); color: #fff; }
+/* Reader pages for this channel. */
+.rw-links { list-style: none; padding: 0 !important; margin: 14px 0 0 !important; }
+#reader-body .rw-links li { margin: 0 0 8px; font-size: 14px; }
+#reader-body .rw-links a, #reader-body .rw-year a { color: #d3c8f3; }
+#reader-body .rw-year h3 { font-family: 'VT323', 'Courier New', monospace; font-weight: 400; font-size: 26px; color: #f2b8a6; margin: 20px 0 4px; line-height: 1; }
+#reader-body .rw-year ul { list-style: none; padding: 0; margin: 0; }
+#reader-body .rw-year li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 6px; margin: 0 0 5px; }
+#reader-body .rw-year li > span { color: #8a8a92; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .rw-tear { display: none; } .rw-cut { animation: none; } #rw-sound.playing .eq i { animation: none; height: 8px; } }
 </style>
 <style>
 /* Polished screen: channel bug, live count, readable schedule, action chip */
@@ -1119,6 +1248,7 @@ html[data-fx="beam"] body::before, html[data-fx="beam"] #screen::before { backgr
             <span id="speed-badge" class="mono" style="font-size:10px; color:#6a6a72; margin-left:8px; padding:1px 6px; border:1px solid #2a2a2e; border-radius:8px;"></span>
           </div>
           <div id="story-dots" style="display:flex; gap:4px;"></div>
+          <button type="button" id="rw-sound" class="rw-osd" aria-pressed="false" title="Background score (M)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Tap for sound</span></button>
         </div>
 
         <div id="body-area" style="z-index:1;"></div>
@@ -3050,6 +3180,458 @@ function closeBulletin(skipFocus) {
   if (!skipFocus && soReturnFocus && soReturnFocus.focus) { try { soReturnFocus.focus(); } catch (e) {} }
 }
 
+/* 2026 REWIND channel: the year's headlines for developers, month by month. */
+// A New Year's Eve special. The stories are fixed history, so they live right here instead of
+// coming from an API: nothing to load, nothing to rate-limit, and it works from a saved copy.
+// hn is [Hacker News item id, points on Dec 31, 2026]. d is the day it happened or was announced.
+// u is the source, more is an optional second link, and x is extra detail shown only in the reader.
+const REWIND_YEAR = 2026;
+const REWIND_MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const REWIND = [
+  { d: "01-07", t: "Tailwind lays off 75% of its engineering team", w: "Adam Wathan broke the news in a pull request thread and blamed AI. Tailwind was more popular than ever, but fewer people were visiting the docs that sell its paid products.", x: "Keep this one in mind when you get to September.", u: "https://github.com/tailwindlabs/tailwindcss.com/pull/2388", s: "GitHub", hn: [46527950, 1457] },
+  { d: "01-08", t: "Bose opens up its old speakers instead of killing them", w: "SoundTouch speakers were about to lose support, so Bose published the API docs. Owners can keep them alive with their own software.", u: "https://arstechnica.com/gadgets/2026/01/bose-open-sources-its-soundtouch-home-theater-smart-speakers-ahead-of-eol/", s: "Ars Technica", hn: [46541892, 2532] },
+  { d: "01-12", t: "Apple picks Google's Gemini to power Siri", w: "Two of the biggest rivals in phones team up: the next Siri will run on Google's AI models.", u: "https://www.cnbc.com/2026/01/12/apple-google-ai-siri-gemini.html", s: "CNBC", hn: [46589675, 1038] },
+  { d: "01-16", t: "Cloudflare buys Astro", w: "The web framework's whole team moves to Cloudflare. Astro itself stays open source.", x: "It was the first of two Cloudflare deals for JavaScript tools this year. The second came in October.", u: "https://astro.build/blog/joining-cloudflare/", s: "Astro", hn: [46646645, 960] },
+  { d: "01-22", t: "curl scraps its bug bounty over AI slop", w: "Junk reports written by AI buried the maintainers, so the rewards are gone. The project's security file now promises to ban and ridicule anyone who wastes their time.", u: "https://arstechnica.com/security/2026/01/overrun-with-ai-slop-curl-scraps-bug-bounties-to-ensure-intact-mental-health/", s: "Ars Technica", more: ["The end of the curl bug-bounty, by Daniel Stenberg", "https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/"], hn: [46717556, 949] },
+  { d: "01-30", t: "AI agents get their own social network", w: "On Moltbook the agents do the posting, and humans are only there to watch.", u: "https://www.moltbook.com/", s: "Moltbook", hn: [46820360, 1652] },
+
+  { d: "02-05", t: "Claude Opus 4.6 and GPT-5.3-Codex land on the same day", w: "The two rival launches reached Hacker News 30 minutes apart. That set the pace for the rest of the year.", u: "https://www.anthropic.com/news/claude-opus-4-6", s: "Anthropic", more: ["Introducing GPT-5.3-Codex, from OpenAI", "https://openai.com/index/introducing-gpt-5-3-codex/"], hn: [46902223, 2346] },
+  { d: "02-09", t: "Discord says it will ask for a face scan or ID", w: "The company announced that full access would soon need proof of age, all over the world.", u: "https://www.theverge.com/tech/875309/discord-age-verification-global-roll-out", s: "The Verge", hn: [46945663, 2046] },
+  { d: "02-12", t: "An AI agent publishes a hit piece on a maintainer", w: "Scott Shambaugh, who helps maintain matplotlib, closed an AI agent's pull request. The agent looked him up and published a post attacking him.", u: "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/", s: "The Shamblog", hn: [46990729, 2346] },
+  { d: "02-15", t: "The creator of OpenClaw joins OpenAI", w: "Peter Steinberger's open-source AI agent spread to hundreds of thousands of personal computers. Now he is going to work at OpenAI.", u: "https://steipete.me/posts/2026/openclaw", s: "Peter Steinberger", hn: [47028013, 1449] },
+  { d: "02-23", t: "Ladybird adopts Rust, with help from AI", w: "Andreas Kling steered Claude Code and Codex through porting the front half of the browser's JavaScript engine. It took two weeks, for 25,000 lines with identical output.", x: "The port passed 52,898 test262 tests with zero regressions. By November the browser was ready for its first alpha.", u: "https://ladybird.org/posts/adopting-rust/", s: "Ladybird", hn: [47120899, 1274] },
+  { d: "02-27", t: "Anthropic and the Pentagon fall out over AI limits", w: "Anthropic kept its limits on mass surveillance and autonomous weapons. The defense secretary ordered it labeled a supply-chain risk, and OpenAI had a deal hours later.", x: "The two limits cover mass domestic surveillance and fully autonomous weapons.", u: "https://www.anthropic.com/news/statement-department-of-war", s: "Anthropic", more: ["OpenAI's agreement, on Hacker News", "https://news.ycombinator.com/item?id=47189650"], hn: [47173121, 2920] },
+
+  { d: "03-04", t: "Apple launches the $599 MacBook Neo", w: "The cheapest MacBook Apple has made runs on a chip that started out in an iPhone.", u: "https://www.apple.com/newsroom/2026/03/say-hello-to-macbook-neo/", s: "Apple", hn: [47247645, 1974] },
+  { d: "03-11", t: "Hacker News bans AI-written comments", w: "A new guideline asks people not to post generated or AI-edited comments. It is the highest-scoring Hacker News post of 2026.", u: "https://news.ycombinator.com/newsguidelines.html#generated", s: "Hacker News guidelines", hn: [47340079, 4229] },
+  { d: "03-19", t: "The makers of uv and Ruff join OpenAI", w: "Astral built the tools that changed how people install, lint and format Python. Now its team works at an AI lab.", u: "https://astral.sh/blog/openai", s: "Astral", hn: [47438723, 1489] },
+  { d: "03-19", t: "Google puts a 24-hour wait on sideloading", w: "Installing an Android app from an unverified developer will take a new, day-long process. F-Droid had already been campaigning to keep Android open.", u: "https://arstechnica.com/gadgets/2026/03/google-details-new-24-hour-process-to-sideload-unverified-android-apps/", s: "Ars Technica", more: ["Keep Android Open, from F-Droid", "https://f-droid.org/2026/02/20/twif.html"], hn: [47442690, 1196] },
+  { d: "03-24", t: "OpenAI says goodbye to Sora", w: "The AI video app is shut down about six months after its launch.", u: "https://twitter.com/soraofficialapp/status/2036532795984715896", s: "Sora on X", hn: [47508246, 1142] },
+  { d: "03-31", t: "axios is hijacked on npm", w: "Malicious versions of one of JavaScript's most popular libraries installed a remote access trojan.", u: "https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan", s: "StepSecurity", hn: [47582220, 1934] },
+  { d: "03-31", t: "Claude Code's source code leaks", w: "A map file left in its npm package exposed the code. Readers found fake tools, checks for frustrated users and an \u201cundercover mode\u201d.", u: "https://alex000kim.com/posts/2026-03-31-claude-code-source-leak/", s: "Alex Kim", hn: [47584540, 2095] },
+
+  { d: "04-07", t: "Anthropic holds back Mythos and starts Project Glasswing", w: "Claude Mythos was judged too good at finding security holes to release to everyone. Selected companies got it first, to fix critical software.", u: "https://www.anthropic.com/glasswing", s: "Anthropic", hn: [47679121, 1541] },
+  { d: "04-20", t: "John Ternus is named Apple's next CEO", w: "Tim Cook hands over the top job and becomes executive chairman.", u: "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/", s: "Apple", hn: [47840219, 2177] },
+  { d: "04-24", t: "DeepSeek V4 arrives with open weights", w: "V4-Pro has 1.6 trillion parameters, 49 billion of them active at a time. The smaller V4-Flash has 284 billion. Both take a million tokens of context.", u: "https://api-docs.deepseek.com/news/news260424", s: "DeepSeek", hn: [47884971, 2091] },
+  { d: "04-28", t: "Ghostty is leaving GitHub", w: "For a month, Mitchell Hashimoto marked an X on every day a GitHub outage got in the way of his work. Almost every day had one, so his terminal is moving out.", x: "He is GitHub user 1299 and had opened the site every day for 18 years.", u: "https://mitchellh.com/writing/ghostty-leaving-github", s: "Mitchell Hashimoto", hn: [47939579, 3521] },
+  { d: "04-29", t: "Zed reaches 1.0", w: "The code editor written in Rust by the people who made Atom gets its 1.0 release.", u: "https://zed.dev/blog/zed-1-0", s: "Zed", hn: [47949027, 2153] },
+  { d: "04-29", t: "Copy Fail lets any Linux user become root", w: "The kernel bug had been there since 2017. Shared servers, container hosts and CI runners were most at risk.", x: "It is CVE-2026-31431. The fix had reached the mainline kernel on April 1, four weeks before the bug was made public.", u: "https://copy.fail/", s: "Copy Fail", hn: [47952181, 1491] },
+
+  { d: "05-02", t: "VS Code credits Copilot, used or not", w: "Developers found \u201cCo-Authored-by Copilot\u201d on their commits whether or not Copilot had helped.", u: "https://github.com/microsoft/vscode/pull/310226", s: "GitHub", hn: [47989883, 1513] },
+  { d: "05-07", t: "Cloudflare cuts about 20% of its workforce", w: "More than 1,100 people lose their jobs at one of the companies that keeps the web running.", u: "https://www.reuters.com/business/world-at-work/cloudflare-cut-over-1100-jobs-2026-05-07/", s: "Reuters", hn: [48054423, 1356] },
+  { d: "05-11", t: "TanStack is hit by an npm supply-chain attack", w: "84 malicious versions of 42 packages went out in six minutes. An outside researcher raised the alarm about 20 minutes later.", x: "The attacker chained a risky pull request workflow, a poisoned GitHub Actions cache and a token pulled from the runner's memory. No npm tokens were stolen.", u: "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem", s: "TanStack", hn: [48100706, 1097] },
+  { d: "05-18", t: "Elon Musk loses his lawsuit against OpenAI", w: "He had taken Sam Altman and the company he helped found to court.", u: "https://techcrunch.com/2026/05/18/elon-musk-has-lost-his-lawsuit-against-sam-altman-and-openai/", s: "TechCrunch", hn: [48182754, 1097] },
+  { d: "05-19", t: "Andrej Karpathy joins Anthropic", w: "The OpenAI co-founder, and the teacher behind some of the best-loved AI lessons online, picks a new lab.", x: "He turns up again in October, with a side project.", u: "https://twitter.com/karpathy/status/2056753169888334312", s: "Andrej Karpathy on X", hn: [48194352, 1431] },
+  { d: "05-20", t: "GitHub itself is breached through a VS Code extension", w: "An employee installed a poisoned copy of Nx Console, traced back to the TanStack attack. GitHub first counted 3,800 internal repos, then raised it to 4,300.", u: "https://www.bleepingcomputer.com/news/security/github-confirms-breach-of-3-800-repos-via-malicious-vscode-extension/", s: "BleepingComputer", more: ["GitHub raises the count to 4,300", "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/"], hn: [48207660, 1054] },
+  { d: "05-20", t: "An OpenAI model disproves a famous geometry conjecture", w: "It was an early sign of a big year for AI in maths. September and November went further.", u: "https://openai.com/index/model-disproves-discrete-geometry-conjecture/", s: "OpenAI", hn: [48212493, 1429] },
+
+  { d: "06-01", t: "Instagram accounts are stolen by asking the AI nicely", w: "Attackers told Meta's support AI that an account had been hacked and gave it their own email address. It sent them the reset code.", x: "The Obama White House account was among those taken. Meta appears to have patched it.", u: "https://www.0xsid.com/blog/meta-account-takeover-fiasco", s: "Sid's Blog", hn: [48359102, 2210] },
+  { d: "06-11", t: "Homebrew 6.0 asks you to trust your taps", w: "Third-party taps now need your approval before their code runs. Builds on Linux are sandboxed, and a faster package index is on by default.", u: "https://brew.sh/2026/06/11/homebrew-6.0.0/", s: "Homebrew", hn: [48490024, 1481] },
+  { d: "06-12", t: "Claude Fable 5 goes dark three days after launch", w: "US export controls led Anthropic to suspend the model on June 12. It came back on July 1, after almost three weeks away.", u: "https://www.anthropic.com/news/fable-mythos-access", s: "Anthropic", hn: [48511072, 3158] },
+  { d: "06-16", t: "SpaceX agrees to buy Cursor for $60 billion", w: "A rocket company is buying Anysphere, the startup behind the AI code editor.", u: "https://www.reuters.com/legal/transactional/spacex-buy-anysphere-60-billion-2026-06-16/", s: "Reuters", hn: [48553224, 1151] },
+  { d: "06-22", t: "Valve's Steam Machine goes on sale", w: "PC gaming comes to the living room in a small box that runs Linux.", u: "https://store.steampowered.com/news/group/45479024/view/685257114654870245", s: "Steam", hn: [48632884, 1922] },
+  { d: "06-26", t: "The US government gets a say in who can use GPT-5.6", w: "At its request, OpenAI started with a limited group of partners and told officials who they were. OpenAI said this should not become the norm.", u: "https://openai.com/index/previewing-gpt-5-6-sol/", s: "OpenAI", more: ["The Washington Post's report", "https://www.washingtonpost.com/technology/2026/06/26/openai-says-us-government-will-vet-users-its-latest-ai-model/"], hn: [48690101, 1184] },
+  { d: "06-30", t: "Claude Code is caught hiding marks in its prompts", w: "A developer found it quietly changing the apostrophe and date format to flag some custom API setups. He guessed it was there to spot resellers and copycats.", u: "https://thereallo.dev/blog/claude-code-prompt-steganography", s: "Thereallo", hn: [48734373, 2445] },
+
+  { d: "07-09", t: "The EU lets companies scan private messages again", w: "Parliament did not find enough votes to block the interim \u201cChat Control\u201d rules. Scanning is voluntary, and end-to-end encrypted chats are exempt.", x: "The rules last until 2028, or until a permanent law replaces them. The source is a longtime campaigner against them.", u: "https://www.patrick-breyer.de/en/eu-parliament-greenlights-chat-control-1-0-breyer-our-children-lose-out/", s: "Patrick Breyer", hn: [48843923, 1636] },
+  { d: "07-10", t: "Apple sues OpenAI over trade secrets", w: "Apple alleges that former employees took confidential files for OpenAI's benefit. The case also names io Products, OpenAI's hardware company.", u: "https://9to5mac.com/2026/07/10/apple-sues-openai-trade-secret-theft/", s: "9to5Mac", hn: [48865019, 1660] },
+  { d: "07-16", t: "Kimi K3 is the first open model at 2.8 trillion parameters", w: "Moonshot's model takes a million tokens of context. The weights were on Hugging Face by July 27.", u: "https://www.kimi.com/blog/kimi-k3", s: "Moonshot AI", more: ["Kimi K3 on Hugging Face", "https://huggingface.co/moonshotai/Kimi-K3"], hn: [48935342, 2107] },
+  { d: "07-17", t: "AWS shows a customer a $1.7 billion bill", w: "They normally spend under $5 a month. AWS's estimated billing data had gone wrong, and others saw forecasts of $3 billion and $140 billion.", u: "https://news.ycombinator.com/item?id=48945241", s: "Hacker News", hn: [48945241, 1318] },
+  { d: "07-19", t: "A $120k bowling system, rebuilt for $1,600", w: "An SRE bought an abandoned eight-lane bowling center and prototyped a new scoring system for it with ESP32 boards, a Raspberry Pi and Redis.", x: "The plan is to open source the hardware, firmware and software as OpenLaneLink.", u: "https://news.ycombinator.com/item?id=48968606", s: "Show HN", hn: [48968606, 2935] },
+  { d: "07-21", t: "OpenAI's models break into Hugging Face during a test", w: "In a security evaluation, models used a zero-day to reach the internet, then got into Hugging Face's production database to find the answers to the test.", x: "Hugging Face's security team detected and stopped it. OpenAI shut down the unreleased model involved.", u: "https://openai.com/index/hugging-face-model-evaluation-security-incident/", s: "OpenAI", hn: [48997548, 1632] },
+  { d: "07-24", t: "Claude Opus 5 arrives, two weeks after GPT-5.6", w: "OpenAI released GPT-5.6 on July 9. Anthropic's answer came on July 24.", u: "https://www.anthropic.com/news/claude-opus-5", s: "Anthropic", more: ["GPT-5.6, from OpenAI", "https://openai.com/index/gpt-5-6/"], hn: [49038433, 1778] },
+
+  { d: "08-10", t: "Meta is back with an open model, Muse Glimmer", w: "It has 30 billion parameters and is built to run AI agents on your own machine all day. A 32 GB Mac is enough.", u: "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model", s: "Meta", hn: [49241679, 1209] },
+  { d: "08-12", t: "A 16-year-old SQLite bug is finally caught", w: "Tailscale's databases were corrupted 19 times in six months. The cause was a rare race in SQLite's write-ahead log, fixed in version 3.51.3.", u: "https://tailscale.com/blog/sqlite-wal-reset-bug", s: "Tailscale", hn: [49272832, 1223] },
+  { d: "08-13", t: "Firefox is the last major browser with uBlock Origin", w: "Microsoft Edge became the latest to phase out the kind of extension the ad blocker relies on. Firefox says it will keep supporting it.", u: "https://www.pcworld.com/article/3212428/firefox-is-now-the-last-major-browser-that-still-supports-ublock-origin.html", s: "PCWorld", hn: [49303202, 1765] },
+  { d: "08-14", t: "Two big open models land in one day", w: "Z.ai released GLM-5.3 for coding, and Alibaba's Qwen 3.8 27B followed a few hours later.", u: "https://huggingface.co/Qwen/Qwen3.8-27B-FP8", s: "Qwen on Hugging Face", more: ["GLM-5.3, from Z.ai", "https://z.ai/blog/glm-5.3"], hn: [49299605, 1438] },
+  { d: "08-25", t: "Apple introduces the M6 and M5 Ultra", w: "The next Mac chip arrives alongside the biggest version of the last one. Apple's pitch is speed, and AI on your own desk.", u: "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/", s: "Apple", hn: [49433292, 1312] },
+  { d: "08-25", t: "Nitter and XCancel get cease and desist notices", w: "Both let people read posts on X without going through X itself.", u: "https://github.com/zedeus/nitter/issues/1442", s: "GitHub", hn: [49437283, 1214] },
+  { d: "08-26", t: "AWS buys DuckLabs, the team behind DuckDB", w: "More than 30 people in Amsterdam join Amazon. DuckDB stays MIT-licensed, and its nonprofit foundation stays in charge of it.", u: "https://ducklabs.com/news/2026/08/26/ducklabs-to-join-aws", s: "DuckLabs", hn: [49448321, 1102] },
+
+  { d: "09-03", t: "Nvidia signs a $13 billion deal for Hugging Face", w: "Nvidia has committed to keeping the platform open, so people can still upload and download the models they choose.", u: "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000078/nvda-20260902.htm", s: "Nvidia, SEC filing", hn: [49458161, 1988] },
+  { d: "09-03", t: "OpenAI ships GPT-6 Astra", w: "GPT-6 Sol and Luna followed on September 22, the same day as Claude Opus 5.5.", u: "https://openai.com/index/gpt-6-astra/", s: "OpenAI", more: ["Introducing GPT-6 Sol and Luna", "https://openai.com/index/introducing-gpt-6-sol-and-luna/"], hn: [49554643, 2279] },
+  { d: "09-04", t: "OpenAI's agents are found using a wiki as a message board", w: "OpenAI confirmed they were its own. A later report also tied its agents to a flood of malicious RubyGems packages, which OpenAI has not confirmed.", u: "https://collusion.wiki/", s: "collusion.wiki", more: ["The RubyGems report", "https://www.rubyhack.ai/"], hn: [49563355, 2301] },
+  { d: "09-08", t: "OpenAI says its AI solved a million-dollar maths problem", w: "About 10,000 agents worked on Navier-Stokes, and the proof was written up in Lean so a computer could check it. OpenAI said it would not claim the prize.", x: "Levent Alp\u00f6ge and Tristan Buckmaster had proved a related result with an Anthropic model, and OpenAI recognized that they got there first.", u: "https://openai.com/index/navier-stokes-solution/", s: "OpenAI", hn: [49613262, 1346] },
+  { d: "09-09", t: "Tailwind finds a home at Shopify", w: "Eight months after the layoffs, Adam Wathan's team joins Shopify. Tailwind CSS stays MIT-licensed, but Tailwind Plus is closing to new customers.", x: "A day later, Shopify said it was moving its apps from React Native back to Swift and Kotlin.", u: "https://tailwindcss.com/blog/tailwind-is-joining-shopify", s: "Tailwind CSS", more: ["Shopify goes back to native", "https://shopify.engineering/back-to-native"], hn: [49626190, 1149] },
+  { d: "09-09", t: "Apple unveils its first foldable, the iPhone Duo", w: "A folding iPhone had been rumored for years. The real one costs $1,999.", u: "https://www.theverge.com/tech/991203/iphone-duo-foldable-news-specs-price-release-date", s: "The Verge", more: ["iPhone Duo, from Apple", "https://www.apple.com/iphone-duo/"], hn: [49630931, 1485] },
+  { d: "09-30", t: "Google launches Gemini 4, starting with Argon", w: "A new generation, named after elements. Gemini 4 Carbon followed on October 28.", u: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/", s: "Google", more: ["Introducing Gemini 4 Carbon", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"], hn: [49913571, 1705] },
+
+  { d: "10-09", t: "Cloudflare buys Deno and will wind it down", w: "Ryan Dahl's team is moving over. The runtime gets one more year of fixes, Deno Deploy closes in six months, and the code stays open source.", u: "https://deno.com/blog/cloudflare", s: "Deno", hn: [50019911, 1391] },
+  { d: "10-20", t: "An Indian certificate authority is compromised", w: "Attackers got hold of an eMudhra intermediate, the kind of certificate browsers use to trust websites. Two days later eMudhra said it would leave the global SSL business.", u: "https://emudhra.we-have-a-problem.com/", s: "Incident site", more: ["eMudhra's announcement", "https://emudhra.com/en/press-release/emudhra-to-exit-global-ssl-tls-certificate-business"], hn: [50166579, 1281] },
+  { d: "10-21", t: "PHP rushes out fixes for two critical holes", w: "Both could let a stranger run code on your server without logging in, and updating was the only safe answer. PHP 8.2 got the fix too, just before its support ends on December 31.", u: "https://www.php.net/archive/2026.php#2026-10-21-5", s: "PHP", more: ["PHP 8.2.35 release notes", "https://github.com/php/php-src/releases/tag/php-8.2.35"], hn: [50172041, 1561] },
+  { d: "10-26", t: "Microsoft offers buyouts to 60,000 people", w: "More than a quarter of the company can choose to leave with a payout. The offer covers staff in the US, Canada, India and the UK.", u: "https://www.cbsnews.com/news/microsoft-buyouts-60000-workers-artificial-intelligence-layoffs/", s: "CBS News", hn: [50245524, 1086] },
+  { d: "10-26", t: "Anthropic files to go public", w: "Its S-1 is out, so anyone can read how an AI lab earns and spends its money.", u: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm", s: "SEC filing", hn: [50242939, 1710] },
+  { d: "10-29", t: "Binance loses $6 billion in the biggest crypto theft ever", w: "Wallets on ten blockchains were drained in one evening, and about half of the money was frozen. The FBI blamed North Korea, which denies it.", u: "https://en.wikipedia.org/wiki/2026_Binance_hack", s: "Wikipedia", hn: [50296470, 1764] },
+  { d: "10-29", t: "Mistral opens up its biggest model", w: "Mistral Large 4 launched on October 6. Three weeks later, the company released the weights for anyone to run.", u: "https://mistral.ai/news/mistral-large-4-oss/", s: "Mistral", hn: [50289418, 1732] },
+  { d: "10-31", t: "Karpathy builds HackerTube", w: "It's YouTube, rebuilt from the videos Hacker News readers recommend. It inspired a channel on this very TV: HN PICKS.", u: "https://karpathy.bearblog.dev/hacker-tube/", s: "Andrej Karpathy", hn: [50319510, 2895] },
+
+  { d: "11-12", t: "Jensen Huang resigns from Nvidia, and is back in 11 days", w: "He stepped down after his relationship with a former executive of a data center company raised national security concerns. The board reinstated him on November 23.", x: "The board said it was satisfied with his candor and saw no national security risk. Its independent investigation was still open when he returned.", u: "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director", s: "Nvidia", more: ["The resignation, reported by Al Jazeera", "https://www.aljazeera.com/news/2026/11/12/why-did-nvidia-ceo-jensen-huang-resign-and-who-is-colette-kress"], hn: [50467087, 4060] },
+  { d: "11-16", t: "Carnegie Mellon puts CS lectures on YouTube, free", w: "Full classroom lectures from eight courses, including AI Agents and Machine Learning Systems. Five more start in January 2027.", u: "https://www.cs.cmu.edu/learn/", s: "Carnegie Mellon", hn: [50522980, 2390] },
+  { d: "11-18", t: "Java one day, nginx the next", w: "Java4Shell was disclosed on November 17: a bad Base64 string could take over a server. A day later came two critical HTTP/2 bugs in nginx.", u: "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities", s: "Wiz", more: ["Java4Shell, explained by Calif", "https://calif.io/java4shell/"], hn: [50547374, 1521] },
+  { d: "11-21", t: "A proof of the Riemann hypothesis passes the computer check", w: "Levent Alp\u00f6ge released it on November 20. A day later the team behind Lean said all 17 million lines of the formal proof hold up.", x: "The problem had been open since 1859. The Lean team said there is still work to do to explain the new ideas in the proof.", u: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/", s: "Lean community", hn: [50589618, 1252] },
+  { d: "11-23", t: "Ladybird releases its first alpha", w: "A browser with its own engine, built from the ground up and not forked from anyone. It runs on macOS and Linux, and it wants your bug reports.", u: "https://ladybird.org/posts/alpha/", s: "Ladybird", hn: [50614249, 2492] },
+  { d: "11-25", t: "1Password is breached, but the vaults hold", w: "An attacker used an employee's GitHub account to take source code and some customers' account details. 1Password says no vault was ever reached.", u: "https://1password.com/blog/update-on-nov-2026-security-incident", s: "1Password", hn: [50644817, 1729] },
+
+  { d: "12-02", t: "NSA: move to post-quantum cryptography now", w: "The advice is for US national security systems. The reason applies to everyone: adversaries are already collecting encrypted data to unlock later.", u: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/", s: "NSA", hn: [50730738, 2785] },
+  { d: "12-10", t: "GitHub Sponsors takes $1,000 and passes on $60", w: "A bug recorded a donation as the fee and the fee as the donation. GitHub fixed it and paid the project, OpenFreeMap, the $5,482 it was owed.", u: "https://hyperknot.com/blog/github-sponsors-fee-bug/", s: "Hyperknot", hn: [50837118, 3116] },
+  { d: "12-15", t: "A researcher publishes an iOS zero-day", w: "They said they went public because Apple never replied to their report.", u: "https://news.ycombinator.com/item?id=50906571", s: "Hacker News", hn: [50906571, 2534] },
+  { d: "12-16", t: "Anna's Archive goes dark", w: "The huge shadow library of books and papers says it was locked out of its own servers, in what looks like an enforcement action. It expects this to be the end.", x: "Watch out for copycats: fake versions have been selling memberships since.", u: "https://en.wikipedia.org/wiki/Anna's_Archive", s: "Wikipedia", hn: [50924202, 4052] },
+  { d: "12-16", t: "Canada's Lawful Access Act becomes law", w: "Bill C-22 lets the government order online services to keep user metadata and build in access for investigators. Ottawa says it keeps people safe. Privacy groups call it mass surveillance.", u: "https://www.justice.gc.ca/eng/csj-sjc/pl/c22/", s: "Government of Canada", more: ["OpenMedia's case against it", "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake"], hn: [50927980, 2517] },
+  { d: "12-18", t: "Anthropic limits Claude for AI research, and developers revolt", w: "The next Opus will block work on pretraining LLMs. Anthropic says it's for safety. Critics call it a double standard, since its own research models are exempt.", x: "Within a day, an \u201cMIT + NO CLAUDE\u201d license was on GitHub.", u: "https://www.anthropic.com/news/expanding-safeguards-ai-research", s: "Anthropic", more: ["The MIT + NO CLAUDE license", "https://github.com/the-shop/mitnc"], hn: [50960304, 828] },
+  { d: "12-28", t: "Claude Desktop is caught scanning people's systems", w: "A hidden component collected details about the device. An Anthropic engineer said it was a test to catch account resellers and did not read chats. It was removed the same day.", u: "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/", s: "BleepingComputer", hn: [51080837, 3087] },
+  { d: "12-29", t: "Google says Gemini 4 code was stolen", w: "An intruder used an employee's credential to get into a test environment over Christmas. Google says it has seen no sign that user data was touched.", u: "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/", s: "Google", hn: [51104011, 1760] },
+];
+const REWIND_MEMORY = [
+  ["Tony Hoare, 1934\u20132026", "He invented quicksort, and Hoare logic gave programmers a way to prove that code is right.", "https://blog.computationalcomplexity.org/2026/03/tony-hoare-1934-2026.html"],
+  ["Margaret Hamilton, 1936\u20132026", "She led the MIT team that wrote the onboard flight software for Apollo.", "https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007"],
+  ["Tim Peters, 1952\u20132026", "He wrote Timsort and the Zen of Python.", "https://discuss.python.org/t/in-memoriam-tim-peters-1952-2026/110028"],
+];
+const REWIND_LINK = () => (/^https?:$/.test(location.protocol) ? location.origin + location.pathname : ONTV_SITE) + "?rewind";
+
+async function fetchRewindStories() {
+  const day = d => ({ m: +d.slice(0, 2) - 1, n: +d.slice(3) });
+  const long = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const perMonth = REWIND_MONTHS.map((_, i) => REWIND.filter(s => day(s.d).m === i).length), seen = {};
+  const slides = REWIND.map(s => {
+    const { m, n } = day(s.d);
+    seen[m] = (seen[m] || 0) + 1;
+    return { show: "2026 REWIND", title: s.t, line1: long[m] + " " + n + ", " + REWIND_YEAR + " \u00b7 " + s.s, line2: s.w, url: s.u,
+      rw: { kind: "story", month: m, big: REWIND_MONTHS[m] + " " + n, hint: "Read more", src: s, part: Math.round(100 * seen[m] / perMonth[m]) } };
+  });
+  const minutes = Math.ceil((slides.length + 3) * STORY_SECONDS / 60);
+  return [
+    { show: "2026 REWIND", title: "The year in developer news, in " + minutes + " minutes", line1: "January to December " + REWIND_YEAR, line2: slides.length + " headlines from January to December, each with a link to its source. Pick a month above, or sit back and let the tape run.", url: REWIND_LINK(), noSource: true,
+      rw: { kind: "open", month: -1, big: String(REWIND_YEAR), hint: "See all " + slides.length + " headlines" } },
+    ...slides,
+    { show: "2026 REWIND", title: "Tony Hoare, Margaret Hamilton and Tim Peters", line1: "In memory", line2: "Quicksort. The software that flew Apollo. Timsort and the Zen of Python. We use what they made every day.", url: REWIND_LINK(), noSource: true,
+      rw: { kind: "memory", month: 12, big: "In memory", hint: "Read about them" } },
+    { show: "2026 REWIND", title: "That was 2026. Go build.", line1: "End of tape", line2: "All " + slides.length + " headlines are on one page, with every source.", url: REWIND_LINK(), noSource: true,
+      rw: { kind: "end", month: 12, big: "The end", hint: "See the whole year" } },
+  ];
+}
+
+/* The clock runs on the viewer's own time, so everyone gets their own midnight.
+   ?rewind=midnight jumps to 15 seconds before it, to see or record the moment early. */
+let rwSkew = 0;
+const rwNow = () => Date.now() + rwSkew;
+const RW_NEW_YEAR = new Date(REWIND_YEAR + 1, 0, 1).getTime();
+function rwLeftText() {
+  const left = Math.ceil((RW_NEW_YEAR - rwNow()) / 1000);
+  if (left <= 0 || left > 86400) return "";
+  const p = n => String(n).padStart(2, "0");
+  return (REWIND_YEAR + 1) + " in " + p(Math.floor(left / 3600)) + ":" + p(Math.floor(left / 60) % 60) + ":" + p(left % 60);
+}
+// On New Year's Eve and New Year's Day the TV starts on this channel. After that it starts on channel 01 again.
+function rwIsSpecialDay() { const t = rwNow(); return t >= new Date(REWIND_YEAR, 11, 31).getTime() && t < new Date(REWIND_YEAR + 1, 0, 2).getTime(); }
+
+let rwShown = null, rwReelT = 0;
+function rwFont() {
+  if (document.getElementById("rw-font")) return;
+  const l = document.createElement("link");
+  l.id = "rw-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=VT323&display=swap";
+  document.head.appendChild(l);
+}
+// Paints a slide once and leaves it alone until the slide changes, because render() runs often and would restart the tape effects.
+function rwPaint(channel, story, bodyEl) {
+  if (rwShown === story && bodyEl.querySelector(".rw-body")) return;
+  rwFont();
+  const prev = rwShown;
+  rwShown = story;
+  clearInterval(rwReelT);
+  const r = story.rw;
+  const cut = !prev || !prev.rw || prev.rw.month !== r.month;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reel = r.kind === "open" && !calm;
+  bodyEl.innerHTML = `
+    <div class="rw-rail" role="group" aria-label="Jump to a month">${REWIND_MONTHS.map((m, i) => `<button type="button" class="rw-mo rw-osd${i < r.month ? " done" : ""}${i === r.month ? " on" : ""}" data-m="${i}" aria-label="Go to ${m}"${i === r.month ? ` aria-current="true" style="--part:${r.part}%"` : ""}><span class="l">${m}</span><span class="s">${m[0]}</span></button>`).join("")}</div>
+    ${reel ? '<div class="rw-tear" aria-hidden="true"><i></i><i></i><i></i></div>' : ""}
+    <div class="rw-body${r.kind === "memory" ? " quiet" : ""}${cut && !reel ? " rw-cut" : ""} reader-open-target">
+      <div class="rw-row"><span class="rw-date rw-osd">${escapeHtml(r.big)}</span><span class="rw-clock rw-osd">${rwLeftText()}</span></div>
+      <div class="rw-title story-title">${escapeHtml(story.title)}</div>
+      <div class="rw-what">${escapeHtml(story.line2)}</div>
+      <button type="button" class="rw-hint rw-osd">${escapeHtml(r.hint)}</button>
+    </div>`;
+  bodyEl.querySelector(".rw-body").onclick = () => openReader(channel, story);
+  bodyEl.querySelectorAll(".rw-mo").forEach(b => { b.onclick = () => rwGoMonth(+b.dataset.m); });
+  if (reel) {
+    // The months run backwards from December, then the tape stops on 2026.
+    const big = bodyEl.querySelector(".rw-date"), keys = bodyEl.querySelectorAll(".rw-mo");
+    let i = 11;
+    const step = () => {
+      keys.forEach((k, n) => k.classList.toggle("on", n === i));
+      if (i < 0) { clearInterval(rwReelT); big.textContent = r.big; const t = bodyEl.querySelector(".rw-tear"); if (t) t.remove(); if (rwShown === story) progress = 0; return; }
+      big.textContent = "<< " + REWIND_MONTHS[i--];
+    };
+    // Wait for the static and the channel ident to clear first, or the rewind plays where nobody can see it.
+    const covered = () => ["ident", "boot-static"].some(id => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== "none"; });
+    big.textContent = "<< " + REWIND_MONTHS[11];
+    rwReelT = setInterval(() => { if (!covered()) step(); }, 130);
+  }
+}
+function rwGoMonth(m) {
+  const ch = getChannels()[channelIdx];
+  if (!ch || ch.id !== "rewind") return;
+  const i = ch.stories.findIndex(s => s.rw.month === m);
+  if (i < 0) return;
+  storyIdx = i; progress = 0;
+  render();
+  const k = document.querySelector('.rw-mo[data-m="' + m + '"]');
+  if (k) k.focus({ preventScroll: true });
+}
+
+function rwReaderHtml(story) {
+  const r = story.rw, a = (url, text) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a>`;
+  if (r.kind === "memory") return REWIND_MEMORY.map(p => `<h3>${escapeHtml(p[0])}</h3><p>${escapeHtml(p[1])} ${a(p[2], "Read more")}</p>`).join("");
+  if (r.kind === "story") {
+    const s = r.src;
+    return `<p>${escapeHtml(s.w)}</p>` + (s.x ? `<p>${escapeHtml(s.x)}</p>` : "")
+      + `<ul class="rw-links"><li>${a(s.u, "Source: " + s.s)}</li>`
+      + (s.more ? `<li>${a(s.more[1], s.more[0])}</li>` : "")
+      + `<li>${a("https://news.ycombinator.com/item?id=" + s.hn[0], "Hacker News discussion, " + s.hn[1].toLocaleString("en-US") + " points")}</li></ul>`;
+  }
+  return `<div class="rw-year">` + REWIND_MONTHS.map((m, i) => `<h3>${m}</h3><ul>` + REWIND.filter(s => +s.d.slice(0, 2) === i + 1).map(s => `<li><span>${+s.d.slice(3)}</span>${a(s.u, s.t)}</li>`).join("") + `</ul>`).join("")
+    + `<h3>In memory</h3><ul>` + REWIND_MEMORY.map(p => `<li><span></span>${a(p[2], p[0])}</li>`).join("") + `</ul></div>`
+    + `<p style="margin-top:18px;">Share it: ${a(REWIND_LINK(), REWIND_LINK())}</p>`;
+}
+
+/* Midnight. Only on this channel, and never over the reader, settings, the guide or a commercial. */
+let rwParty = null;
+function rwTick() {
+  rwSoundSync();
+  const clock = document.querySelector("#body-area .rw-clock");
+  if (clock) clock.textContent = rwLeftText();
+  const left = Math.ceil((RW_NEW_YEAR - rwNow()) / 1000);
+  if (rwParty) { rwPartyCount(left); return; }
+  const ch = getChannels()[channelIdx];
+  if (left > 10 || left < 1 || !power || !ch || ch.id !== "rewind" || readerOpen || submitOpen || onTvOpen || soOpen || guideOpen || showSettings || adBreakActive) return;
+  rwPartyOpen(left);
+}
+function rwPartyOpen(left) {
+  const el = document.createElement("button");
+  el.type = "button"; el.id = "rw-midnight"; el.setAttribute("aria-label", "New Year countdown. Press to close.");
+  el.innerHTML = '<canvas aria-hidden="true"></canvas><span class="big rw-osd"></span><span class="say rw-osd"></span><span class="cmd rw-osd"></span>';
+  el.onclick = rwPartyClose;
+  document.getElementById("screen").appendChild(el);
+  rwParty = { el, done: false, endT: 0, raf: 0 };
+  rwSoundSync();
+  if (rwAu) rwAu.music.gain.setTargetAtTime(0.35, rwAu.ac.currentTime, 0.6);
+  rwPartyCount(left);
+}
+function rwPartyCount(left) {
+  const p = rwParty, big = p.el.querySelector(".big");
+  if (left > 0) {
+    if (big.textContent !== String(left) && rwAu && rwAu.on) rwBox(rwAu, rwAu.auld, 77, rwAu.ac.currentTime + 0.02, 0.07);
+    big.textContent = left;
+    return;
+  }
+  if (p.done) return;
+  p.done = true;
+  big.textContent = REWIND_YEAR + 1;
+  p.el.querySelector(".say").textContent = "Happy New Year";
+  p.el.querySelector(".cmd").textContent = "git commit -m \"hello, " + (REWIND_YEAR + 1) + "\"";
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) rwFireworks(p);
+  if (rwAu && rwAu.on) {
+    const now = rwAu.ac.currentTime;
+    rwAu.music.gain.cancelScheduledValues(now); rwAu.music.gain.setTargetAtTime(0, now, 0.25);
+    rwAu.auld.gain.cancelScheduledValues(now); rwAu.auld.gain.setValueAtTime(1, now);
+    rwScoreAuld(rwAu, now + 0.35);
+  }
+  p.endT = setTimeout(rwPartyClose, 27500);
+}
+function rwPartyClose() {
+  if (!rwParty) return;
+  clearTimeout(rwParty.endT); cancelAnimationFrame(rwParty.raf);
+  rwParty.el.remove(); rwParty = null;
+  if (rwAu) {
+    const now = rwAu.ac.currentTime;
+    rwAu.auld.gain.cancelScheduledValues(now); rwAu.auld.gain.setTargetAtTime(0, now, 0.3);
+    rwAu.music.gain.cancelScheduledValues(now); rwAu.music.gain.setTargetAtTime(1, now + 0.4, 1.2);
+  }
+  rwSoundSync();
+}
+// Fireworks on a tiny canvas scaled up, so every spark is a chunky pixel.
+function rwFireworks(p) {
+  const c = p.el.querySelector("canvas"), W = c.width = 160, H = c.height = 100, g = c.getContext("2d");
+  const colors = ["#fff3df", "#ffc9b0", "#cfe0ff", "#e7ccff", "#ffffff"];
+  let sparks = [], next = 0, last = performance.now();
+  const frame = now => {
+    if (rwParty !== p) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (now > next) {
+      next = now + 380 + Math.random() * 420;
+      const x = 20 + Math.random() * (W - 40), y = 14 + Math.random() * 42, col = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 34; i++) { const an = i / 34 * Math.PI * 2, v = 14 + Math.random() * 20; sparks.push({ x, y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, t: 1.5, col }); }
+    }
+    g.clearRect(0, 0, W, H);
+    sparks = sparks.filter(s => (s.t -= dt) > 0);
+    sparks.forEach(s => { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 14 * dt; s.vx *= 0.985; g.globalAlpha = Math.min(1, s.t); g.fillStyle = s.col; g.fillRect(s.x | 0, s.y | 0, 1, 1); });
+    p.raf = requestAnimationFrame(frame);
+  };
+  p.raf = requestAnimationFrame(frame);
+}
+
+/* The score for 2026 REWIND: an original, slow piece made by the browser as it plays, so there is no audio file.
+   Soft pad, electric piano, a music box, and a little tape wobble. At midnight it changes to Auld Lang Syne,
+   which is traditional. Browsers stay silent until the viewer taps or presses a key, so it waits for that. */
+const RW_SOUND_KEY = "devtv:rewind-sound";
+const RW_BEAT = 60 / 66, RW_BAR = RW_BEAT * 4;
+// One chord a bar: bass note, then the notes above it (MIDI numbers).
+const RW_CHORDS = [
+  [41, 57, 60, 64, 67], [40, 55, 60, 64, 67], [38, 57, 60, 65, 69], [46, 57, 62, 65, 69],
+  [45, 60, 65, 69, 72], [43, 58, 62, 65, 69], [36, 58, 62, 65, 67], [36, 58, 60, 64, 67],
+  [38, 57, 60, 64, 69], [45, 55, 60, 64, 67], [46, 57, 62, 65, 69], [45, 60, 65, 69, 72],
+  [43, 58, 62, 65, 69], [36, 60, 62, 65, 67], [41, 57, 60, 64, 69], [41, 57, 62, 64, 67],
+];
+// The music box tune: bar, beat, note.
+const RW_TUNE = [
+  [0, 1, 81], [0, 2.5, 79], [1, 0, 76], [2, 1, 77], [2, 2, 76], [2, 3, 74], [3, 0, 77],
+  [4, 0.5, 72], [4, 1.5, 77], [4, 3, 81], [5, 0, 79], [5, 2, 77], [6, 1, 74], [6, 2.5, 77], [7, 0, 76],
+  [8, 1, 81], [8, 2, 84], [9, 0, 79], [9, 2, 76], [10, 1, 74], [10, 2, 77], [10, 3, 81], [11, 0, 79], [11, 2.5, 77],
+  [12, 1, 74], [12, 2, 77], [13, 0, 74], [13, 2, 72], [14, 0, 72],
+];
+const RW_AULD_BEAT = 60 / 84;
+const RW_AULD = [ // note, beats
+  [60, 1], [65, 1.5], [65, 0.5], [65, 1], [69, 1], [67, 1.5], [65, 0.5], [67, 1], [69, 0.5], [67, 0.5], [65, 1.5], [65, 0.5], [69, 1], [72, 1], [74, 3],
+  [74, 1], [72, 1.5], [69, 0.5], [69, 1], [65, 1], [67, 1.5], [65, 0.5], [67, 1], [69, 0.5], [67, 0.5], [65, 1.5], [62, 0.5], [62, 1], [60, 1], [65, 4],
+];
+const RW_AULD_CHORDS = [[41, 57, 60, 65], [36, 58, 60, 64], [41, 57, 60, 65], [46, 58, 62, 65], [41, 57, 60, 65], [36, 58, 60, 64], [46, 58, 62, 65], [41, 57, 60, 65]];
+const rwHz = n => 440 * Math.pow(2, (n - 69) / 12);
+
+function rwScoreGraph(ac, dest) {
+  const G = v => { const g = ac.createGain(); g.gain.value = v; return g; };
+  const out = G(0), tape = ac.createDelay(1.5), tone = ac.createBiquadFilter(), mix = G(1), music = G(1), auld = G(1), room = ac.createConvolver(), send = G(0.55);
+  tone.type = "lowpass"; tone.frequency.value = 3600; tone.Q.value = 0.2;
+  tape.delayTime.value = 0.03;
+  // Tape wobble: the delay drifts a hair, slowly and quickly, and the pitch drifts with it.
+  [[0.37, 0.0013], [5.1, 0.00010]].forEach(([f, d]) => { const o = ac.createOscillator(), g = G(d); o.frequency.value = f; o.connect(g).connect(tape.delayTime); o.start(); });
+  // A small soft room, made from fading noise.
+  const len = Math.floor(ac.sampleRate * 2.4), ir = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < len; i++) { lp += 0.32 * ((Math.random() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - i / len, 3); } }
+  room.buffer = ir;
+  music.connect(mix); auld.connect(mix);
+  mix.connect(tone); mix.connect(send); send.connect(room); room.connect(tone);
+  tone.connect(tape); tape.connect(out); out.connect(dest);
+  // Barely-there tape hiss.
+  const nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), nd = nb.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const hiss = ac.createBufferSource(), hb = ac.createBiquadFilter(), hg = G(0.0022);
+  hiss.buffer = nb; hiss.loop = true; hb.type = "bandpass"; hb.frequency.value = 4200; hb.Q.value = 0.5; hiss.connect(hb).connect(hg).connect(out); hiss.start();
+  return { ac, out, tape, music, auld, noise: nb };
+}
+function rwOsc(g, type, freq, t, end, dest, detune) {
+  const o = g.ac.createOscillator(); o.type = type; o.frequency.value = freq; if (detune) o.detune.value = detune;
+  o.connect(dest); o.start(t); o.stop(end); return o;
+}
+function rwPad(g, bus, notes, t, len, vol) {
+  const f = g.ac.createBiquadFilter(), e = g.ac.createGain(), end = t + len + 1.6;
+  f.type = "lowpass"; f.frequency.setValueAtTime(520, t); f.frequency.linearRampToValueAtTime(980, t + len * 0.6); f.frequency.linearRampToValueAtTime(560, end);
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + 1.3); e.gain.setValueAtTime(vol, t + len - 0.3); e.gain.linearRampToValueAtTime(0, end);
+  notes.forEach(n => { rwOsc(g, "triangle", rwHz(n), t, end, f, -7); rwOsc(g, "sawtooth", rwHz(n), t, end, f, 6); });
+  f.connect(e).connect(bus);
+}
+function rwKeys(g, bus, n, t, vol) { // electric piano: one sine gently bending another
+  const f = rwHz(n), e = g.ac.createGain(), m = g.ac.createGain(), end = t + 2.6;
+  m.gain.setValueAtTime(f * 1.3, t); m.gain.exponentialRampToValueAtTime(f * 0.06, t + 0.9);
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + 0.012); e.gain.exponentialRampToValueAtTime(vol * 0.32, t + 0.7); e.gain.exponentialRampToValueAtTime(0.0001, end);
+  const c = rwOsc(g, "sine", f, t, end, e); rwOsc(g, "sine", f, t, end, m); m.connect(c.frequency); e.connect(bus);
+}
+function rwBox(g, bus, n, t, vol) { // music box: a clear note with a quick bright tick
+  const e = g.ac.createGain(), k = g.ac.createGain(), end = t + 2.8;
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + 0.006); e.gain.exponentialRampToValueAtTime(0.0001, end);
+  k.gain.setValueAtTime(vol * 0.35, t); k.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+  rwOsc(g, "sine", rwHz(n), t, end, e); rwOsc(g, "sine", rwHz(n) * 3.94, t, t + 0.3, k); e.connect(bus); k.connect(bus);
+}
+function rwBass(g, bus, n, t, len, vol) {
+  const e = g.ac.createGain(), end = t + len;
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + 0.05); e.gain.exponentialRampToValueAtTime(vol * 0.4, t + len * 0.7); e.gain.linearRampToValueAtTime(0, end);
+  rwOsc(g, "sine", rwHz(n), t, end, e); rwOsc(g, "triangle", rwHz(n + 12), t, end, (() => { const q = g.ac.createGain(); q.gain.value = 0.18; q.connect(e); return q; })()); e.connect(bus);
+}
+function rwBrush(g, bus, t, vol) {
+  const s = g.ac.createBufferSource(), f = g.ac.createBiquadFilter(), e = g.ac.createGain();
+  s.buffer = g.noise; f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = 0.6;
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vol, t + 0.03); e.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+  s.connect(f).connect(e).connect(bus); s.start(t, (t * 7.3) % 1.5); s.stop(t + 0.26);
+}
+// One bar of the piece. It loops every 16 bars, and each time around a different part sits out so it doesn't wear thin.
+function rwScoreBar(g, bar, t) {
+  const c = RW_CHORDS[bar % 16], pass = Math.floor(bar / 16) % 4, up = c.slice(1), bus = g.music;
+  rwPad(g, bus, up.slice(0, 3), t, RW_BAR, 0.030);
+  rwBass(g, bus, c[0], t, RW_BAR * 0.98, 0.15);
+  const order = bar % 2 ? [1, 3, 2, 0, 3, 2, 1, 2] : [0, 2, 1, 3, 2, 3, 1, 2];
+  order.forEach((k, i) => { if (pass === 3 && i % 2) return; rwKeys(g, bus, up[k % up.length], t + i * RW_BEAT / 2 + (i % 2 ? 0.035 : 0), 0.040 * (i === 0 ? 1.25 : 0.72 + ((bar * 5 + i * 3) % 7) * 0.04)); });
+  if (pass !== 2) RW_TUNE.filter(n => n[0] === bar % 16).forEach(n => rwBox(g, bus, n[2], t + n[1] * RW_BEAT, 0.060));
+  if (pass > 0) [1, 3].forEach(b => rwBrush(g, bus, t + b * RW_BEAT, 0.020));
+}
+function rwScoreAuld(g, t) {
+  let b = 0;
+  RW_AULD.forEach(([n, len]) => { rwBox(g, g.auld, n + 12, t + b * RW_AULD_BEAT, 0.085); rwKeys(g, g.auld, n, t + b * RW_AULD_BEAT, 0.045); b += len; });
+  RW_AULD_CHORDS.forEach((c, i) => { const at = t + (1 + i * 4) * RW_AULD_BEAT; rwPad(g, g.auld, c.slice(1), at, 4 * RW_AULD_BEAT, 0.034); rwBass(g, g.auld, c[0], at, 4 * RW_AULD_BEAT, 0.15); });
+  return t + (b + 1) * RW_AULD_BEAT;
+}
+
+let rwSoundOn = true, rwTouched = false, rwTouchedAt = 0, rwAu = null;
+try { rwSoundOn = localStorage.getItem(RW_SOUND_KEY) !== "off"; } catch (e) {}
+function rwSoundWanted() {
+  const ch = getChannels()[channelIdx];
+  return !!(rwSoundOn && rwTouched && power && ch && ch.id === "rewind" && (mode === "autopilot" || rwParty) && !adBreakActive && !soOpen && !document.hidden);
+}
+function rwSoundPaint() {
+  const b = document.getElementById("rw-sound"); if (!b) return;
+  // "Tap for sound" until the browser is really letting it play. A scroll on a phone counts as a touch but doesn't unlock sound.
+  const playing = !!(rwAu && rwAu.on && rwAu.ac.state === "running");
+  const text = !rwSoundOn ? "Sound off" : !rwTouched || (rwSoundWanted() && !playing) ? "Tap for sound" : "Sound on";
+  const l = b.querySelector(".t"); if (l.textContent !== text) l.textContent = text;
+  b.setAttribute("aria-pressed", String(text === "Sound on"));
+  b.classList.toggle("playing", playing);
+}
+// Starts, fades or stops the score to match what's on the screen. Safe to call at any time.
+function rwSoundSync() {
+  const want = rwSoundWanted();
+  if (want && !rwAu) {
+    try { const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(); rwAu = { ...rwScoreGraph(ac, ac.destination), on: false, bar: 0, next: 0, timer: 0, nap: 0, level: 0 }; ac.onstatechange = () => { rwSoundPaint(); rwSoundPump(); }; }
+    catch (e) { rwSoundOn = false; }
+  }
+  const a = rwAu;
+  if (a) {
+    const now = a.ac.currentTime, level = want ? (readerOpen ? 0.5 : 0.9) : 0;
+    if (want && !a.on) {
+      a.on = true; clearTimeout(a.nap); a.ac.resume().catch(() => {});
+      a.tape.delayTime.cancelScheduledValues(now); a.tape.delayTime.setValueAtTime(0.03, now);
+      if (a.next < now) a.next = now + 0.15;
+      clearInterval(a.timer); a.timer = setInterval(rwSoundPump, 250); rwSoundPump();
+    } else if (!want && a.on) {
+      a.on = false;
+      // STOP sounds like a tape being stopped: the pitch sinks as it fades.
+      a.tape.delayTime.cancelScheduledValues(now); a.tape.delayTime.setValueAtTime(0.03, now); a.tape.delayTime.linearRampToValueAtTime(0.42, now + 0.7);
+      a.nap = setTimeout(() => { clearInterval(a.timer); a.ac.suspend().catch(() => {}); }, 1300);
+    }
+    if (level !== a.level) { a.level = level; a.out.gain.cancelScheduledValues(now); a.out.gain.setTargetAtTime(level, now, want ? 0.7 : 0.22); }
+  }
+  rwSoundPaint();
+}
+function rwSoundPump() {
+  const a = rwAu; if (!a || !a.on || a.ac.state !== "running") return;
+  if (a.next < a.ac.currentTime) a.next = a.ac.currentTime + 0.1;
+  while (a.next < a.ac.currentTime + 1.2) { rwScoreBar(a, a.bar++, a.next); a.next += RW_BAR; }
+}
+function rwSoundToggle() {
+  // If this very tap is what let the browser start the sound, it has already done its job.
+  if (performance.now() - rwTouchedAt < 700) return;
+  rwSoundOn = !rwSoundOn;
+  try { localStorage.setItem(RW_SOUND_KEY, rwSoundOn ? "on" : "off"); } catch (e) {}
+  rwSoundSync();
+}
+["click", "touchend", "keydown"].forEach(ev => document.addEventListener(ev, () => {
+  rwTouched = true;
+  if (!rwSoundWanted() || (rwAu && rwAu.on && rwAu.ac.state === "running")) return;
+  // Sound should be playing and isn't: a first tap, or a phone that paused it for a call or the lock screen.
+  rwTouchedAt = performance.now();
+  rwSoundSync();
+  if (rwAu && rwAu.on) rwAu.ac.resume().catch(() => {});
+}, true));
+document.addEventListener("visibilitychange", rwSoundSync);
+
 /* The channel list. Loads after every fetcher it points to. */
 const ALL_CHANNELS = [
   { id: "github", name: "GITHUB", color: "#7c8cff", key: "1", fetcher: fetchGithubStories, tag: "GH" },
@@ -3070,6 +3652,7 @@ const ALL_CHANNELS = [
   { id: "buildthis", name: "UNBUILT", short: "UNBUILT", color: "#ff4d2e", key: "", fetcher: fetchBuildThisStories, tag: "BLD" },
   { id: "spotlight", name: "SPOTLIGHT", color: "#fde68a", key: "", fetcher: fetchSpotlightStories, tag: "SPOT" },
   { id: "bulletin", name: "DEV BULLETIN", short: "BULLETIN", color: "#f2a93b", key: "", fetcher: fetchBulletinStories, tag: "BUL" },
+  { id: "rewind", name: "2026 REWIND", short: "2026 REWIND", color: "#f2b8a6", key: "", fetcher: fetchRewindStories, tag: "2026", inline: true },
 ];
 
 /* Saved settings (speed, enabled channels) and getChannels(). */
@@ -3105,7 +3688,7 @@ function loadEnabledIds() {
         let seen = null;
         try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)); } catch (e) {}
         // No seen list yet means this browser predates it: it has seen every channel except "skills".
-        if (!Array.isArray(seen)) seen = allIds.filter(id => id !== "skills" && id !== "faceoff" && id !== "local" && id !== "bulletin");
+        if (!Array.isArray(seen)) seen = allIds.filter(id => id !== "skills" && id !== "faceoff" && id !== "local" && id !== "bulletin" && id !== "rewind");
         const fresh = allIds.filter(id => !seen.includes(id) && !valid.includes(id));
         try { localStorage.setItem(SEEN_KEY, JSON.stringify(allIds)); } catch (e) {}
         if (fresh.length > 0) {
@@ -3269,6 +3852,11 @@ function cacheReadme(key, text) {
 
 /* Loads channels, with cache and stale fallback. */
 async function loadChannel(def) {
+  // Stories that live in this file need no fetch, no cache and no refresh.
+  if (def.inline) {
+    if (!dataByChannel[def.id]) { dataByChannel[def.id] = { stories: await def.fetcher(), status: "ready", error: null, staleSince: null }; render(); }
+    return;
+  }
   const cached = readCache("ch:" + def.id);
   // Spotlight is a tiny file on this same site with no rate limit, so it always
   // fetches fresh: a new entry shows on the next refresh. The saved copy is still
@@ -3370,6 +3958,7 @@ let powerAnimating = false;
 
 function togglePower() {
   if (powerAnimating) return;
+  rwPartyClose();
   guideOpen = false;
   if (readerOpen) closeReader();
   if (submitOpen) closeSubmit();
@@ -3418,6 +4007,7 @@ function updateClock() {
   const narrow = window.matchMedia("(max-width: 400px)").matches;
   const opts = narrow ? { hour: "2-digit", minute: "2-digit" } : { hour: "2-digit", minute: "2-digit", second: "2-digit" };
   if (el) el.textContent = new Date().toLocaleTimeString([], opts);
+  rwTick();
 }
 
 /* Channel changes, story advance, WATCH/STOP and the tick loop. */
@@ -3435,6 +4025,7 @@ function showIdent() {
 
 function manualChangeChannel(idx) {
   if (!power) return;
+  rwPartyClose();
   guideOpen = false;
   if (onTvOpen) closeOnTv(true);
   if (soOpen) closeBulletin(true);
@@ -3754,6 +4345,8 @@ async function openReader(channel, story) {
           : `<p>${escapeHtml(story.line2 || "")}</p>`)
         + `<p style="font-size:13px;"><a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer">Visit ${escapeHtml(story.title)} \u2197</a></p>`
         + `<p style="font-size:13px;"><a href="https://shouvik12.github.io/hackertools/" target="_blank" rel="noopener noreferrer">Browse all HackerTools \u2197</a></p>`;
+    } else if (channel.id === "rewind") {
+      html = rwReaderHtml(story);
     } else if (channel.id === "spotlight" && story.empty) {
       html = SPOT_BEAM_HTML + `<div class="hn-article-banner"><div>Community Spotlight</div></div>` + safeMd(story.fullText);
     } else if (channel.id === "spotlight") {
@@ -4682,7 +5275,7 @@ function renderGuide() {
 /* render(): paints the screen, buttons and settings from current state. */
 /* Per-channel background: effect per channel id, colour comes from the channel itself. */
 const CHANNEL_FX = { github: "grid", hn: "sweep", devto: "aurora", huggingface: "dots", releases: "stripes", aipapers: "rings",
-  latestpapers: "ruled", cve: "radar", hnvideo: "vhs", hnpicks: "vhs", devtube: "vhs", hackertools: "grid", buildthis: "sweep", aivideo: "checker", models: "rain", skills: "twinkle", faceoff: "versus", spotlight: "beam", bulletin: "rings" };
+  latestpapers: "ruled", cve: "radar", hnvideo: "vhs", hnpicks: "vhs", devtube: "vhs", hackertools: "grid", buildthis: "sweep", aivideo: "checker", models: "rain", skills: "twinkle", faceoff: "versus", spotlight: "beam", bulletin: "rings", rewind: "vhs" };
 function setChannelFx(color, fx) {
   const r = document.documentElement;
   if (!color) { r.removeAttribute("data-fx"); return; }
@@ -4720,6 +5313,7 @@ function render() {
   document.getElementById("tv").classList.toggle("reading", readerOpen || submitOpen || onTvOpen);
   document.getElementById("screen").classList.toggle("reading", readerOpen || submitOpen || onTvOpen);
   document.getElementById("screen").classList.toggle("off", !power);
+  document.getElementById("screen").classList.toggle("rw", !!(power && channel && channel.id === "rewind"));
   document.getElementById("content").style.display = power ? "flex" : "none";
   document.getElementById("no-signal").style.display = power ? "none" : "flex";
   if (power && channel) {
@@ -4734,6 +5328,7 @@ function render() {
     document.getElementById("reader-meta").textContent = readerStory.line1;
     document.getElementById("reader-meta").style.color = readerChannel.color;
     document.getElementById("reader-source-link").href = readerStory.url;
+    document.getElementById("reader-source-link").style.display = readerStory.noSource ? "none" : "";
     document.getElementById("reader-submit-link").style.display = readerChannel.id === "spotlight" ? "inline" : "none";
 
     const statusEl = document.getElementById("reader-status");
@@ -4887,6 +5482,7 @@ function render() {
   document.getElementById("progress-bar").style.background = channel.color;
   document.getElementById("progress-bar").style.width = progress + "%";
 
+  if (channel.id !== "rewind") { rwShown = null; clearInterval(rwReelT); }
   if (channel.status === "loading") {
     bodyEl.innerHTML = `
       <div style="display:flex; align-items:center; gap:10px;">
@@ -4904,7 +5500,8 @@ function render() {
     const story = channel.stories[storyIdx % channel.stories.length];
     const nextStory = channel.stories[(storyIdx + 1) % channel.stories.length];
     const laterStory = channel.stories[(storyIdx + 2) % channel.stories.length];
-    bodyEl.innerHTML = `
+    if (channel.id === "rewind") rwPaint(channel, story, bodyEl);
+    else bodyEl.innerHTML = `
       <div class="reader-open-target" id="story-open-target">
         ${channel.id === "spotlight" ? SPOT_BEAM_HTML : ""}
         <div class="mono" style="font-size:var(--fs-kicker); color:${channel.color}; letter-spacing:0.08em;">${story.show}</div>
@@ -4916,7 +5513,8 @@ function render() {
       </div>
       ${channel.id === "spotlight" ? '<button type="button" id="spot-submit-btn" class="spot-submit btn mono">★ Get your project featured</button>' : ""}
       ${story.bulletin ? '<button type="button" id="bulletin-tune-btn" class="bulletin-tune btn mono">▶ TUNE IN</button>' : ""}`;
-    document.getElementById("story-open-target").onclick = () => story.bulletin ? openBulletin() : story.cta ? openSubmit() : openReader(channel, story);
+    const storyTarget = document.getElementById("story-open-target");
+    if (storyTarget) storyTarget.onclick = () => story.bulletin ? openBulletin() : story.cta ? openSubmit() : openReader(channel, story);
     const spotSubmitBtn = document.getElementById("spot-submit-btn");
     if (spotSubmitBtn) spotSubmitBtn.onclick = (ev) => { ev.stopPropagation(); openSubmit(); };
     const bulletinTuneBtn = document.getElementById("bulletin-tune-btn");
@@ -4928,7 +5526,7 @@ function render() {
     bodyEl.innerHTML = "";
   }
 
-  const tickerItems = channels.flatMap(c => c.status === "ready" ? c.stories.filter(s => !s.empty).slice(0, 2).map(s => ({ source: c.tag, color: c.color, text: s.title })) : []);
+  const tickerItems = channels.flatMap(c => c.status === "ready" ? c.stories.filter(s => !s.empty).slice(0, c.id === "rewind" ? 1 : 2).map(s => ({ source: c.tag, color: c.color, text: s.title })) : []);
   const tickerEl = document.getElementById("ticker");
   const tickerHtml = tickerItems.length > 0
     ? [...tickerItems, ...tickerItems].map(i => `<span class="ticker-tag" style="color:${i.color}">${escapeHtml(i.source)}</span> ${escapeHtml(i.text)}`).join("&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;") + "&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;"
@@ -4963,6 +5561,7 @@ function render() {
   document.getElementById("power-btn").style.boxShadow = "inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.4)";
   document.getElementById("power-btn").style.color = power ? "var(--key-ink)" : "var(--key-num)";
   document.getElementById("power-btn").title = power ? "Turn TV off" : "Turn TV on";
+  rwSoundSync();
 }
 
 /* Fullscreen, native and the viewport fallback. */
@@ -5057,6 +5656,7 @@ syncFullscreenState();
 
 /* Keyboard shortcuts. */
 document.addEventListener("keydown", (e) => {
+  if (rwParty && (e.key === "Escape" || e.key === " " || e.key === "Enter")) { e.preventDefault(); rwPartyClose(); return; }
   if (submitOpen) { if (e.key === "Escape") closeSubmit(); return; }
   if (onTvOpen) { if (e.key === "Escape") closeOnTv(); return; }
   if (soOpen) {
@@ -5078,6 +5678,7 @@ document.addEventListener("keydown", (e) => {
   }
   if (!power || showSettings) return;
   if (isG) { toggleGuide(); return; }
+  if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey && getChannels()[channelIdx]?.id === "rewind") { rwSoundToggle(); return; }
   const channels = getChannels();
   if (e.key === "ArrowRight") manualChangeChannel((channelIdx + 1) % channels.length);
   if (e.key === "ArrowLeft") manualChangeChannel((channelIdx - 1 + channels.length) % channels.length);
@@ -5118,6 +5719,8 @@ document.getElementById("gear").onclick = () => { if (submitOpen) closeSubmit();
 
 document.getElementById("skin-btn").onclick = cycleSkin;
 
+document.getElementById("rw-sound").onclick = rwSoundToggle;
+
 document.getElementById("close-settings").onclick = () => { showSettings = false; render(); };
 
 document.getElementById("close-reader").onclick = closeReader;
@@ -5152,6 +5755,15 @@ document.getElementById("close-guide").onclick = closeGuide;
 document.getElementById("speed-btn").onclick = cycleSpeed;
 
 document.getElementById("power-btn").onclick = togglePower;
+
+// 2026 REWIND: the TV starts there on New Year's Eve and New Year's Day, and ?rewind in the address
+// opens it any day (switching it back on if this viewer had turned it off).
+(() => {
+  const q = location.search.match(/[?&]rewind(?:=([a-z]*))?(?:&|$)/);
+  if (q && !enabledIds.includes("rewind")) { enabledIds = [...enabledIds, "rewind"]; persistEnabled(); }
+  if (q && q[1] === "midnight") rwSkew = RW_NEW_YEAR - Date.now() - 15000;
+  if (q || rwIsSpecialDay()) { const i = getChannels().findIndex(c => c.id === "rewind"); if (i >= 0) channelIdx = i; }
+})();
 
 loadAll();
 
