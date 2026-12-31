@@ -3452,7 +3452,8 @@ function rwPartyClose() {
 }
 // Fireworks on a tiny canvas scaled up, so every spark is a chunky pixel.
 function rwFireworks(p) {
-  const c = p.el.querySelector("canvas"), W = c.width = 160, H = c.height = 100, g = c.getContext("2d");
+  // The pixel grid follows the shape of the screen, so bursts stay round on a tall phone.
+  const c = p.el.querySelector("canvas"), R = (c.clientWidth / c.clientHeight) || 1.6, W = c.width = R < 1 ? 100 : 160, H = c.height = Math.round(W / R), g = c.getContext("2d");
   const colors = ["#fff3df", "#ffc9b0", "#cfe0ff", "#e7ccff", "#ffffff"];
   let sparks = [], next = 0, last = performance.now();
   const frame = now => {
@@ -3460,7 +3461,7 @@ function rwFireworks(p) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (now > next) {
       next = now + 380 + Math.random() * 420;
-      const x = 20 + Math.random() * (W - 40), y = 14 + Math.random() * 42, col = colors[Math.floor(Math.random() * colors.length)];
+      const x = 20 + Math.random() * (W - 40), y = 14 + Math.random() * H * 0.42, col = colors[Math.floor(Math.random() * colors.length)];
       for (let i = 0; i < 34; i++) { const an = i / 34 * Math.PI * 2, v = 14 + Math.random() * 20; sparks.push({ x, y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, t: 1.5, col }); }
     }
     g.clearRect(0, 0, W, H);
