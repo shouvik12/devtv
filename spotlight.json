@@ -185,6 +185,22 @@
       ],
       "video": "",
       "added": "2026-12-28"
+    },
+    {
+      "id": "tabletist",
+      "project": "Tabletist",
+      "tagline": "Open-source database client for you and your coding agents: a native desktop app plus a CLI.",
+      "description": "Tabletist opens PostgreSQL, MySQL, MariaDB and SQLite, and reads BigQuery and Redis. Grid edits stay pending until you review the SQL. Agents use the CLI through your saved connections, so they never need the password, and you approve the changes they propose. Built in Rust with egui, MIT licensed, for macOS, Windows and Linux.",
+      "by": "Igor Aleksandrov",
+      "link": "https://tabletist.com/",
+      "tags": [
+        "cli",
+        "rust",
+        "database",
+        "gui"
+      ],
+      "video": "",
+      "added": "2027-01-01"
     }
   ],
   "note": "Sorting through submissions"
