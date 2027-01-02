@@ -3171,6 +3171,30 @@ function applyPendingSpotlight() {
 // current on — not a firehose of every GitHub release, a curated shortlist.
 // One call per repo (github.com/{repo}/releases/latest), all on the same
 // api.github.com host already proven to work for the GITHUB channel.
+// One readable line from a project's release notes. The notes are Markdown, and the first line is usually a heading or a
+// bare anchor tag, so skip those and take the code marks, links, commit ids and credits off the first real sentence.
+function releaseLine({ name, tag, body, releaseName }) {
+  const clean = (l) => l
+    .replace(/<!--.*?-->/g, "")
+    .replace(/<\/?(?:a|p|br|hr|img|div|span|details|summary|h[1-6]|b|i|em|strong|code|sub|sup|ul|ol|li)\b[^>]*>/gi, "")
+    .replace(/^\s*(?:[*+-]|\d+\.|>)\s+/, "")
+    .replace(/^\\?\[\[`?[0-9a-f]{7,40}`?\]\([^)]*\)\\?\]\s*-\s*/i, "")      // Node: [[`commit`](link)] -
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[((?:[^[\]]|\[(?:[^[\]]|\[[^[\]]*\])*\])+)\]\([^)]*\)/g, "$1")      // Rust's link text has brackets of its own
+    .replace(/\*\*|__|`/g, "")
+    .replace(/\(SEMVER-[A-Z]+\)\s*/g, "")
+    .replace(/^\[[\w. -]+\]\s*(?:\[[\w. -]+\]\s*)?/, "")                       // Swift: [6.4.x]
+    .replace(/\s+by @[\w-]+ in https?:\/\/\S+$/, "")
+    .replace(/\s*\([^()]*#\d+[^()]*\)/g, "").replace(/\s+\([^()]+\)\s*#\d+\s*$/, "")
+    .replace(/\s*https?:\/\/\S+/g, "")
+    .replace(/\s+/g, " ").trim();
+  const line = String(body || "").split(/\r?\n/).filter(l => !/^\s*(?:#{1,6}\s|[-=*_]{3,}\s*$)/.test(l)).map(clean).find(l => /[a-z]{3}/i.test(l));
+  // Keep a release's own name only when it says more than the title does (Vue's "Swan Song").
+  const version = (String(tag).match(/\d+(?:\.\d+)+/) || [""])[0];
+  const nick = String(releaseName || "").replace(version, "").replace(name, "").replace(/\([^)]*\)|\b(?:release|version|v)\b/gi, "").trim();
+  return [/[a-z]{3}/i.test(nick) ? nick : "", line || "See release notes"].filter(Boolean).join(" — ");
+}
+
 async function fetchReleasesStories() {
   const TRACKED = [
     { name: "React", repo: "facebook/react" },
@@ -3213,8 +3237,7 @@ async function fetchReleasesStories() {
     show: "NEW RELEASE",
     title: `${r.name} ${r.tag}`,
     line1: `released ${timeAgo(r.publishedAt)}`,
-    line2: (r.releaseName && r.releaseName !== r.tag ? r.releaseName + " — " : "") +
-           (r.body.split("\n").find(l => l.trim()) || "See release notes"),
+    line2: releaseLine(r),
     url: r.url,
     fullText: r.body || "No release notes provided.",
   }));
