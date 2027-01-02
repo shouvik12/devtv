@@ -1135,6 +1135,60 @@ html[data-fx="beam"] body::before, html[data-fx="beam"] #screen::before { backgr
   @media (max-width: 340px) { #il-badge { height: 20px !important; padding: 0 6px !important; } #il-badge .il-text { font-size: 10px !important; } }
 </style>
 <style>
+/* ==== Small-screen fixes for the nine colour skins ======================
+   Solid State carries its own versions of these, so it is left out here.
+   1. Long stories trim themselves, so the progress bar and ticker stay on the picture.
+   2. Fullscreen on a sideways iPhone stays clear of the notch.
+   3. Small tablets: the header takes two rows instead of making the page wider than the screen. */
+  @media (max-width: 640px), (max-height: 500px) {
+    html:not([data-skin="solid"]) #content > div:first-of-type > div:first-child { flex-shrink: 0; }
+    html:not([data-skin="solid"]) #live-text { white-space: nowrap; }
+    html:not([data-skin="solid"]) #story-dots { min-width: 0; margin-left: 10px; overflow: hidden; }
+    html:not([data-skin="solid"]) #content > div:has(> #ticker), html:not([data-skin="solid"]) #content > div:has(> #progress-bar) { flex-shrink: 0; }
+    html:not([data-skin="solid"]) #screen:not(.rw) #now-next-later > div:first-child { display: none !important; }   /* the headline above already says it */
+    html:not([data-skin="solid"]) #screen:not(.rw) #now-next-later > div > span:last-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:not([data-skin="solid"]) #story-open-target > .story-title, html:not([data-skin="solid"]) #story-open-target > .story-title ~ div:not(.mono) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    html:not([data-skin="solid"]) #story-open-target > .mono:not(.story-hint) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html:not([data-skin="solid"]) #content:has(.spot-submit, .bulletin-tune) #now-next-later { display: none !important; }
+    html:not([data-skin="solid"]) :is(.spot-submit, .bulletin-tune) { margin-top: 8px; }
+  }
+  @media (max-width: 380px) { html:not([data-skin="solid"]) #screen:not(.rw) #now-next-later > div:last-child { display: none !important; } }
+  @media (max-width: 358px) { html:not([data-skin="solid"]) #screen:not(.rw) #now-next-later, html:not([data-skin="solid"]) #body-area:has(.spot-submit) .story-hint { display: none !important; } }
+  @media (max-width: 340px) { html:not([data-skin="solid"]) #story-open-target > .story-title ~ div:not(.mono) { -webkit-line-clamp: 1; } html:not([data-skin="solid"]) #body-area:has(.bulletin-tune) .story-title ~ div:not(.mono) { display: none; } }
+
+  /* A phone on its side: very little height, so one line each and a one-row key strip, on big phones too. */
+  @media (max-height: 500px) {
+    html:not([data-skin="solid"]) #screen:not(.rw) { --fs-title: 22px; --fs-line2: 14px; }
+    html:not([data-skin="solid"]) #screen:not(.rw) #now-next-later { display: none !important; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #screen:not(.rw) #content { padding-top: 10px; padding-bottom: 8px; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #story-open-target > .story-title, html:not([data-skin="solid"]) #tv.is-fullscreen #story-open-target > .story-title ~ div:not(.mono) { -webkit-line-clamp: 1; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #body-area { margin-top: 2px; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #body-area .story-hint { margin-top: 7px !important; padding: 3px 9px; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen .spot-submit, html:not([data-skin="solid"]) #tv.is-fullscreen #body-area:has(.bulletin-tune) .story-title ~ div:not(.mono) { display: none; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #tv-header-row { margin-bottom: 5px !important; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #controls { flex-wrap: nowrap; margin-top: 5px; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #channel-buttons { display: flex !important; flex: 1 1 auto; gap: 5px !important; margin: 0; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #channel-buttons .chbtn { flex: 0 0 52px; width: 52px; height: 44px; padding: 4px 2px; gap: 1px; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #channel-buttons .chbtn .name { font-size: 7.5px; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #channel-buttons .chbtn .num { font-size: 8px; }
+  }
+  @media (max-height: 370px) {
+    html:not([data-skin="solid"]) #tv.is-fullscreen #screen:not(.rw) #content { padding-top: 7px; padding-bottom: 5px; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen #screen:not(.rw) #story-open-target > .mono:has(+ .story-title) { display: none; }
+  }
+  @media (max-height: 345px) { html:not([data-skin="solid"]) #tv.is-fullscreen #body-area .story-hint, html:not([data-skin="solid"]) #tv.is-fullscreen #body-area:has(.bulletin-tune) .story-title ~ div { display: none !important; }
+    html:not([data-skin="solid"]) #tv.is-fullscreen .bulletin-tune { margin-top: 4px; padding: 4px 12px; min-height: 0; } }
+  @media (orientation: landscape) {
+    html:not([data-skin="solid"]) #tv.is-fullscreen { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  }
+  @media (min-width: 641px) and (max-width: 800px) {
+    html:not([data-skin="solid"]) #tv:not(.is-fullscreen) #tv-header-row { flex-wrap: wrap; row-gap: 10px; }
+    html:not([data-skin="solid"]) #tv:not(.is-fullscreen) #tv-right-group { width: 100%; }
+    html:not([data-skin="solid"]) #screen:not(.rw) #now-next-later > div:first-child { display: none !important; }
+    html:not([data-skin="solid"]) #story-open-target > .story-title ~ div:not(.mono) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  }
+</style>
+<style>
 /* ==== Solid State =======================================================
    The one skin that changes the build and not only the colours: walnut case,
    brass trim, curved tube, backlit keys, tuning dial, waveform progress.
