@@ -7,7 +7,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>try { document.documentElement.setAttribute("data-skin", localStorage.getItem("devtv-skin") || "graphite"); } catch (e) {}</script>
+<script>try { document.documentElement.setAttribute("data-skin", (location.search.match(/[?&]skin=([a-z]+)/) || [])[1] || localStorage.getItem("devtv-skin") || "graphite"); } catch (e) {}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Best-effort request not to cache the page aggressively. Not a
      guarantee: real HTTP cache-control headers set by GitHub Pages'
@@ -1134,8 +1134,341 @@ html[data-fx="beam"] body::before, html[data-fx="beam"] #screen::before { backgr
   }
   @media (max-width: 340px) { #il-badge { height: 20px !important; padding: 0 6px !important; } #il-badge .il-text { font-size: 10px !important; } }
 </style>
+<style>
+/* ==== Solid State =======================================================
+   The one skin that changes the build and not only the colours: walnut case,
+   brass trim, curved tube, backlit keys, tuning dial, waveform progress.
+   Everything here is scoped to html[data-skin="solid"], so no other skin is
+   touched. Shape rules sit under #tv:not(.is-fullscreen), because fullscreen
+   keeps its own compact layout. The walnut is an original generated texture, inlined so the page stays one file. */
+  .solid-only { display: none; }
+  #tv-readout { display: contents; }
+
+  html[data-skin="solid"] {
+    --wood: url("data:image/webp;base64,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");
+    --brass: linear-gradient(180deg, #efe3c2 0%, #cdb98a 42%, #a8915f 78%, #c4af7f 100%);
+    --brass-line: linear-gradient(180deg, #e6d3a0, #8a7343 50%, #cbb47c);
+    --room-bg: linear-gradient(180deg, transparent calc(100% - 128px), #150a04 calc(100% - 128px), #4b2a14 calc(100% - 125px), #2a1609 calc(100% - 70px), #1a0d05 100%),
+      radial-gradient(ellipse 1000px 820px at 50% 34%, #54422f 0%, #33271b 46%, #19120b 88%);
+    --tv-surface: linear-gradient(180deg, rgba(255,214,160,0.16) 0%, rgba(255,214,160,0) 9%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.38) 100%), var(--wood) 0 0 / 820px auto;
+    --tv-edge: #1c0e05; --tv-inlay: transparent; --tv-hi: rgba(255,222,176,0.5);
+    --bezel-bg: linear-gradient(180deg, #080807 0%, #131210 60%, #262421 93%, #4a463f 98.5%, #2a2723 100%); --bezel-ring: transparent;
+    --plate-bg: var(--brass); --plate-ink: #2b1a0a; --plate-text: 0 1px 0 rgba(255,255,255,0.55);
+    --plate-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -2px 2px rgba(70,45,10,0.35), 0 2px 4px rgba(0,0,0,0.65), 0 0 0 1px #2a1607;
+    --clock-ink: #ffc86e; --clock-glow: rgba(255,160,50,0.6);
+    --panel-bg: linear-gradient(180deg, rgba(20,8,2,0.30), rgba(20,8,2,0.52)), var(--wood) 0 -210px / 820px auto;
+    --key-top: #fff3d3; --key-bot: #e6c88c; --key-edge: #fffaf0; --key-ink: #2b1a0a; --key-num: #74562c; --stop-ink: #fff1e0;
+    --accent: #dcc391; --accent-hi: #fff4d6; --star-edge: transparent; --onair: #ff5b4d;
+    --stand-a: #4a2a15; --stand-b: #1c0e05; --stand2-a: #2f190b; --stand2-b: #120904;
+    --ant-a: #6e7074; --ant-b: #ffffff; --ant-tip: #e9ebee;
+  }
+
+  /* Room: a lamplit wall and a table top. The picture tints the wall instead of drawing patterns on it. */
+  html[data-skin="solid"] body { justify-content: flex-end; }
+  html[data-skin="solid"][data-fx] body::before { opacity: 1; animation: fxPulse 8s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse 820px 560px at 50% 40%, color-mix(in srgb, var(--ch) 17%, transparent), transparent 72%); }
+  html[data-skin="solid"] .desktop-hint, html[data-skin="solid"] .mobile-hint { color: #b79d78 !important; }
+  html[data-skin="solid"] .btn:hover { filter: brightness(1.06); }
+
+  /* Case: top board with vents, a rounded lip, feet. */
+  html[data-skin="solid"] #tv:not(.is-fullscreen) { border: 1px solid var(--tv-edge); border-radius: 20px 20px 16px 16px; padding: 22px 24px 20px;
+    box-shadow: 0 46px 60px -34px rgba(0,0,0,0.95), 0 20px 44px -10px rgba(0,0,0,0.6); }
+  html[data-skin="solid"] #tv:not(.is-fullscreen).reading { padding: 22px 20px 20px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 2px 1px rgba(255,224,178,0.62), inset 2px 0 1px rgba(255,214,160,0.20), inset -2px 0 1px rgba(255,214,160,0.14), inset 0 -3px 4px rgba(0,0,0,0.6),
+      inset 0 0 0 10px rgba(255,186,116,0.10), inset 0 0 0 11px rgba(18,7,1,0.72), inset 0 0 0 12px rgba(255,204,144,0.20); }
+  html[data-skin="solid"] #tv:not(.is-fullscreen)::before { content: ""; position: absolute; z-index: -1; left: 12px; right: 12px; top: -21px; height: 26px; pointer-events: none;
+    clip-path: polygon(2.2% 0, 97.8% 0, 100% 100%, 0 100%);
+    background: repeating-linear-gradient(112deg, #0d0502 0 5px, transparent 5px 10px) 20% 42% / 150px 7px no-repeat, repeating-linear-gradient(68deg, #0d0502 0 5px, transparent 5px 10px) 80% 42% / 150px 7px no-repeat,
+      linear-gradient(180deg, rgba(255,222,176,0.34), rgba(0,0,0,0.12) 70%, rgba(0,0,0,0.5)), var(--wood) 0 -90px / 820px auto; }
+  html[data-skin="solid"] .stand1 { width: calc(min(100%, 1020px) - 110px); height: 19px; margin-top: -1px; border-radius: 0; box-shadow: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 60%) 0 0 / 104px 100% no-repeat, linear-gradient(180deg, rgba(0,0,0,0.7), transparent 60%) 100% 0 / 104px 100% no-repeat,
+      linear-gradient(90deg, #3a1e0d, #7a4a27 30%, #3a1e0d) 0 0 / 104px 100% no-repeat, linear-gradient(90deg, #3a1e0d, #7a4a27 70%, #3a1e0d) 100% 0 / 104px 100% no-repeat; }
+  html[data-skin="solid"] .stand2 { width: min(100%, 1060px); height: 22px; margin-top: -9px; border-radius: 50%; box-shadow: none; position: relative; z-index: -1;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0,0,0,0.85), rgba(0,0,0,0.45) 62%, transparent); }
+
+  /* Rabbit ears on a chrome ball. */
+  html[data-skin="solid"] .antenna { width: 300px; height: 62px; margin: 0 auto 12px; }
+  html[data-skin="solid"] .antenna::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 11px; border-radius: 3px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5), transparent 40%, rgba(0,0,0,0.45)), linear-gradient(90deg, #b9b3a4 0 15%, #17181a 15% 85%, #b9b3a4 85%); box-shadow: 0 3px 5px rgba(0,0,0,0.6); }
+  html[data-skin="solid"] .antenna-base { width: 32px; height: 32px; bottom: -1px; z-index: 1;
+    background: radial-gradient(circle at 36% 26%, #fff 0 7%, #d9dcdf 22%, #85898d 52%, #33363a 78%, #a9adb1 100%); box-shadow: 0 3px 6px rgba(0,0,0,0.65); }
+  html[data-skin="solid"] .antenna-arm { height: 66px; bottom: 17px; width: 4px; }
+  html[data-skin="solid"] .antenna-left { transform: translateX(-50%) rotate(-50deg); }
+  html[data-skin="solid"] .antenna-right { transform: translateX(-50%) rotate(50deg); }
+
+  /* Header: engraved plates, enamel badges, one housing for the clock, ON AIR and Star. */
+  html[data-skin="solid"] .solid-only { display: inline; }
+  html[data-skin="solid"] #tv-tagline { margin: -8px -2px 12px; opacity: 1; letter-spacing: 0.06em; font-size: 10.5px; gap: 0; }
+  html[data-skin="solid"] #tv-tagline::before, html[data-skin="solid"] #tv-tagline::after { height: 4px; opacity: 0.8; background: linear-gradient(180deg, #d9c088 0 1px, #1c0e05 1px 3px, #a58d57 3px 4px); }
+  html[data-skin="solid"] #tv-tagline .tl { padding: 4px 11px 3px; border-radius: 3px; color: var(--plate-ink); background: var(--brass); box-shadow: var(--plate-shadow); text-shadow: var(--plate-text); }
+  html[data-skin="solid"] #tv-logo { padding: 8px 15px 8px 20px; border-radius: 5px; letter-spacing: 0.26em;
+    background: radial-gradient(circle at 7px 50%, #6e5a30 0 1.6px, transparent 2.2px), radial-gradient(circle at calc(100% - 7px) 50%, #6e5a30 0 1.6px, transparent 2.2px), var(--brass); }
+  html[data-skin="solid"] #onair:not([style*="none"]) { display: inline-flex !important; }
+  html[data-skin="solid"] #ph-badge { text-decoration: none; }
+  html[data-skin="solid"] #ph-badge img { display: none; }
+  html[data-skin="solid"] #ph-badge .ph-solid, html[data-skin="solid"] #il-badge { display: inline-flex !important; align-items: center; gap: 8px; height: 33px !important; box-sizing: border-box; padding: 0 12px !important; border-radius: 6px !important; line-height: 1; opacity: 1 !important;
+    color: #fff6e6 !important; text-decoration: none; text-shadow: 0 1px 1px rgba(0,0,0,0.45); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 3px rgba(0,0,0,0.28), 0 2px 4px rgba(0,0,0,0.55); }
+  html[data-skin="solid"] #ph-badge .ph-solid { border: 1px solid #e9a878; background: linear-gradient(180deg, #cf5b38, #a23a1e); }
+  html[data-skin="solid"] #il-badge { border: 1px solid #dcc08a !important; background: linear-gradient(180deg, #a27c44, #76552a) !important; }
+  html[data-skin="solid"] .ph-solid .t { display: flex; flex-direction: column; gap: 3px; }
+  html[data-skin="solid"] .ph-solid .k { font: 400 8px 'Courier New', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #ffe3d2; }
+  html[data-skin="solid"] .ph-solid .v { font-size: 11px; font-weight: 700; letter-spacing: 0.01em; }
+  html[data-skin="solid"] #il-badge .il-label { color: #fbeaca !important; }
+  html[data-skin="solid"] #tv-readout { display: inline-flex; align-items: stretch; gap: 3px; padding: 3px; border: 1px solid #b9a06a; border-radius: 6px; background: linear-gradient(180deg, #0c0603, #24130a); box-shadow: inset 0 2px 5px #000, 0 1px 0 rgba(255,226,180,0.3); }
+  html[data-skin="solid"] #clock, html[data-skin="solid"] #onair { display: inline-flex; align-items: center; padding: 6px 9px; border-radius: 3px; background: #140a05; box-shadow: inset 0 0 0 1px rgba(255,190,110,0.13), inset 0 1px 4px #000; }
+  html[data-skin="solid"] #onair { background: linear-gradient(180deg, #2c0b07, #1c0604); text-shadow: 0 0 7px rgba(255,80,60,0.75); font-weight: 700; }
+  html[data-skin="solid"] #star-link { padding: 6px 11px !important; border: 0 !important; border-radius: 3px; background: var(--brass); color: #2b1a0a !important; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -2px 2px rgba(70,45,10,0.3); text-shadow: var(--plate-text); }
+  html[data-skin="solid"] #star-link:hover, html[data-skin="solid"] #star-link:focus-visible { color: #000 !important; filter: brightness(1.08); }
+  html[data-skin="solid"] #skin-btn, html[data-skin="solid"] #fullscreen-btn, html[data-skin="solid"] #gear { position: relative; flex: 0 0 auto; width: 27px; height: 27px; padding: 0 !important; border-radius: 50%; opacity: 1; display: inline-grid; place-items: center; font-size: 14px !important; color: #2b1a0a !important;
+    background: radial-gradient(circle at 38% 28%, #fff8e2, #d5c08f 45%, #96804f 85%) !important; box-shadow: 0 0 0 2px #1c0e05, 0 2px 4px 1px rgba(0,0,0,0.6), inset 0 -2px 3px rgba(60,38,8,0.45); }
+  html[data-skin="solid"] :is(#tv-readout, #tv-readout > *) { flex-shrink: 0; }
+  html[data-skin="solid"] #gear.on { text-shadow: none; background: radial-gradient(circle at 38% 28%, #fffdf4, #ffd978 45%, #c38d26 85%) !important; }
+  html[data-skin="solid"] .skin-dot { width: 17px; height: 17px; box-shadow: inset 0 2px 2px rgba(255,255,255,0.7), inset 0 -2px 3px rgba(0,0,0,0.5), 0 0 0 1px rgba(40,22,6,0.8);
+    background: conic-gradient(from 20deg, #58bdf5, #d9437a, #f0a93a, #43c878, #58bdf5); }
+
+  /* Tube: brass ring, moulded black surround, bulging glass. */
+  html[data-skin="solid"] #bezel { border: 3px solid transparent; border-radius: 14px; background: var(--bezel-bg) padding-box, var(--brass-line) border-box;
+    box-shadow: 0 0 0 2px #1a0c04, 0 2px 0 3px rgba(255,214,160,0.22), 0 6px 12px rgba(0,0,0,0.45), inset 0 0 0 2px #050504, inset 0 10px 26px #000, inset 26px 0 26px -18px #000, inset -26px 0 26px -18px #000, inset 0 -6px 34px color-mix(in srgb, var(--ch) 22%, transparent); }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) #bezel { padding: 15px 17px 19px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) #screen { clip-path: url(#solid-crt); border-radius: 0; }
+  html[data-skin="solid"] #screen:not(.off):not(.rw) { background: radial-gradient(ellipse at 50% 42%, #14272e 0%, #0b171b 58%, #060c0e 100%); }
+  html[data-skin="solid"] #screen::before { filter: opacity(0.42); }
+  html[data-skin="solid"] .vignette { display: none; }   /* the glass below does this job */
+  html[data-skin="solid"] #screen::after { content: ""; position: absolute; inset: 0; z-index: 25; pointer-events: none;
+    background: radial-gradient(ellipse 62% 44% at 17% -4%, rgba(226,240,246,0.17), transparent 72%), linear-gradient(112deg, rgba(255,255,255,0.055) 0 21%, transparent 33%), radial-gradient(ellipse 30% 12% at 84% 102%, rgba(226,240,246,0.07), transparent 75%);
+    box-shadow: inset 0 0 54px 10px rgba(0,0,0,0.5); }
+  html[data-skin="solid"] #screen.reading::after { opacity: 0.45; }
+  html[data-skin="solid"] #screen.rw::after { box-shadow: inset 0 0 46px 4px rgba(40,10,40,0.28); }
+  html[data-skin="solid"] #screen.off::after { opacity: 0.9; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) #content { padding: 30px 38px 24px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) :is(#settings-overlay, #ad-break) { padding: 30px 40px 28px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) :is(#guide-top, #reader-top) { padding: 26px 40px 12px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) :is(#reader-body, #reader-footer) { padding-left: 40px; padding-right: 40px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) #reader-footer { padding-bottom: 26px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) .guide-row { padding-left: 37px; padding-right: 40px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) .sp-top { padding: 26px 40px 10px; } html[data-skin="solid"] #tv:not(.is-fullscreen) .sp-body { padding-left: 40px; padding-right: 40px; } html[data-skin="solid"] #tv:not(.is-fullscreen) .sp-foot { padding: 11px 46px 26px 42px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) .ot-top { padding: 24px 36px 8px 42px; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) .so-top { left: 5%; right: 5%; top: 6.5%; } html[data-skin="solid"] #tv:not(.is-fullscreen) .so-stage { top: 19%; bottom: 17%; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) .so-ticker { bottom: 4%; padding-left: 3.2%; } html[data-skin="solid"] #tv:not(.is-fullscreen) .so-prog { bottom: 11.5%; }
+  html[data-skin="solid"] #screen:not(.rw) .story-title { color: color-mix(in srgb, var(--ch-c, #fff) 62%, #fff) !important; text-shadow: 0 0 20px color-mix(in srgb, var(--ch-c, #fff) 48%, transparent); }
+
+  /* Progress: each headline draws its own waveform. Played is the channel colour, still to come is amber. */
+  html[data-skin="solid"] #screen:not(.rw) #progress-track { flex-shrink: 0; height: var(--wave-h, 58px) !important; border-radius: 0 !important; background: linear-gradient(90deg, #e7ab52, #b98539) !important;
+    -webkit-mask: var(--wave, linear-gradient(#000, #000) center / 100% 3px no-repeat); mask: var(--wave, linear-gradient(#000, #000) center / 100% 3px no-repeat); }
+  html[data-skin="solid"] #screen:not(.rw) #progress-bar { border-radius: 0 !important; }
+
+  /* Deck: backlit ivory keys, red and brass buttons, grilles, tuning dial, jewel power lamp. */
+  html[data-skin="solid"] #controls { border: 2px solid transparent; background: linear-gradient(180deg, rgba(20,8,2,0.30), rgba(20,8,2,0.52)) padding-box, var(--wood) 0 -210px / 820px auto padding-box, var(--brass-line) border-box;
+    box-shadow: 0 0 0 2px #1a0c04, 0 2px 0 3px rgba(255,214,160,0.20), inset 0 3px 10px rgba(0,0,0,0.75), inset 0 0 0 1px #1a0c04; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) #controls { padding: 13px 14px 14px; gap: 11px 10px; border-radius: 12px; }
+  html[data-skin="solid"] #watch-btn { order: 1; } html[data-skin="solid"] #channel-buttons { order: 2; }
+  html[data-skin="solid"] #guide-btn { order: 4; } html[data-skin="solid"] #ontv-btn { order: 5; } html[data-skin="solid"] #speed-btn { order: 6; }
+  html[data-skin="solid"] #tune-btn { order: 7; } html[data-skin="solid"] #power-btn { order: 9; }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) #controls::before, html[data-skin="solid"] #tv:not(.is-fullscreen) #controls::after { content: ""; order: 3; flex: 1 1 120px; height: 30px;
+    background: repeating-linear-gradient(180deg, #0e0502 0 3px, rgba(255,206,150,0.30) 3px 4px, transparent 4px 9px); -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+  html[data-skin="solid"] #tv:not(.is-fullscreen) #controls::after { order: 8; }
+
+  html[data-skin="solid"] .chbtn { border: 1px solid #241206; border-radius: 7px; background: linear-gradient(180deg, #f4e6c4 0%, #ecd6a6 55%, #d3b27a 100%);
+    box-shadow: inset 0 2px 1px rgba(255,255,255,0.85), inset 0 0 13px rgba(214,140,46,0.45), inset 0 -3px 3px rgba(120,76,22,0.35), 0 0 0 2px #1a0c04, 0 4px 6px rgba(0,0,0,0.65); }
+  html[data-skin="solid"] .chbtn .num { color: #6b4e26; } html[data-skin="solid"] .chbtn .name { font-weight: 700; letter-spacing: 0; color: #2b1a0a; }
+  html[data-skin="solid"] .chbtn.on { background: radial-gradient(ellipse at 50% 42%, #fffdf3 0%, #fff0c4 52%, #f3cf86 100%);
+    box-shadow: inset 0 1px 1px #fff, inset 0 0 12px rgba(255,186,74,0.55), 0 0 0 2px #f2dba4, 0 0 0 3px #1a0c04, 0 0 22px 3px rgba(255,212,130,0.55); }
+  html[data-skin="solid"] .chbtn.on::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 5px; height: 3px; border-radius: 2px; background: var(--c); box-shadow: 0 0 7px var(--c); }
+  html[data-skin="solid"] .chbtn.gold { background: radial-gradient(ellipse at 50% 42%, #fff0ae 0%, #ffcd4c 55%, #e29c1c 100%);
+    box-shadow: inset 0 2px 1px rgba(255,255,255,0.8), inset 0 -3px 3px rgba(140,78,4,0.4), 0 0 0 2px #1a0c04, 0 0 15px 1px rgba(255,186,50,0.42); }
+  html[data-skin="solid"] .chbtn.gold.on { box-shadow: inset 0 1px 1px #fff, 0 0 0 2px #fff0b8, 0 0 0 3px #1a0c04, 0 0 24px 4px rgba(255,196,60,0.65); }
+
+  html[data-skin="solid"] #watch-btn, html[data-skin="solid"] #ontv-btn { background: linear-gradient(180deg, #cf3a2a 0%, #a31d14 60%, #7c100b 100%) !important; color: #fff1e0 !important; text-shadow: 0 1px 1px rgba(0,0,0,0.5); }
+  html[data-skin="solid"] #watch-btn:not(.playing) { background: linear-gradient(180deg, #4f9a57, #2c6c36 60%, #1c4c25) !important; }
+  html[data-skin="solid"] #guide-btn, html[data-skin="solid"] #speed-btn { background: var(--brass) !important; color: #2b1a0a !important; text-shadow: var(--plate-text); }
+  html[data-skin="solid"] :is(#watch-btn, #ontv-btn, #guide-btn, #speed-btn) { border: 1px solid #241206 !important; font-weight: 700 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -2px 3px rgba(0,0,0,0.28), 0 0 0 2px #1a0c04, 0 3px 6px rgba(0,0,0,0.6) !important; }
+  html[data-skin="solid"] :is(#ontv-btn, #guide-btn).on { box-shadow: inset 0 1px 3px rgba(0,0,0,0.5), 0 0 0 2px #f2dba4, 0 0 14px rgba(255,212,130,0.5) !important; }
+
+  html[data-skin="solid"] #tune-btn { display: block; position: relative; flex: 0 0 auto; width: 42px; height: 42px; margin: 0 2px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    background: repeating-conic-gradient(#14100c 0 4deg, #8b8272 4deg 8deg); box-shadow: 0 0 0 2px #1a0c04, 0 4px 8px rgba(0,0,0,0.7); }
+  html[data-skin="solid"] #tune-btn::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: conic-gradient(from 30deg, #f4f1e8, #7d776a 14%, #ded9cc 27%, #6c665a 42%, #f4f1e8 52%, #7d776a 66%, #ded9cc 78%, #6c665a 90%, #f4f1e8); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.55); }
+  html[data-skin="solid"] #tune-btn::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 15px; margin-left: -2px; border-radius: 2px; background: #2a1006; transform-origin: 50% 15px; transform: rotate(var(--turn, -140deg)); transition: transform 0.28s cubic-bezier(.3,1.5,.6,1); }
+  html[data-skin="solid"] :is(#tune-btn, #power-btn, .chbtn, #watch-btn, #ontv-btn, #guide-btn, #speed-btn):focus-visible { outline: 2px solid #fff4d6; outline-offset: 3px; }
+
+  html[data-skin="solid"] #power-btn { width: 32px; height: 32px; border: 0; color: rgba(255,240,228,0.95) !important; text-shadow: 0 1px 1px rgba(80,0,0,0.8);
+    background: radial-gradient(circle at 36% 26%, #ffd9cf 0 6%, #ff5a42 26%, #c5180d 62%, #5e0502 100%) !important; box-shadow: 0 0 0 3px #b9a06a, 0 0 0 4px #1a0c04, 0 0 18px 4px rgba(255,60,36,0.55) !important; }
+  html[data-skin="solid"] #tv:has(#screen.off) #power-btn { color: rgba(255,214,200,0.65) !important; background: radial-gradient(circle at 36% 26%, #a06a62 0 6%, #5a150d 30%, #330703 100%) !important; box-shadow: 0 0 0 3px #8d7a51, 0 0 0 4px #1a0c04 !important; }
+  /* Set switched off: the lamps behind the keys go out. */
+  html[data-skin="solid"] #tv:has(#screen.off) :is(.chbtn, #watch-btn, #guide-btn, #ontv-btn) { opacity: 1 !important; filter: brightness(0.5) saturate(0.55); }
+  html[data-skin="solid"] #tv:has(#screen.off) .chbtn.gold { box-shadow: inset 0 2px 1px rgba(255,255,255,0.5), 0 0 0 2px #1a0c04; }
+
+  /* Submit strip: a brushed plate held by four screws. */
+  html[data-skin="solid"] .tv-submit { position: relative; margin-top: 14px; padding: 9px 26px; border-radius: 4px; color: #2b1a0a; text-shadow: var(--plate-text);
+    background: radial-gradient(circle at 10px 9px, #4d3b1b 0 2.4px, #e9dcb6 3.2px 4px, transparent 5px), radial-gradient(circle at calc(100% - 10px) 9px, #4d3b1b 0 2.4px, #e9dcb6 3.2px 4px, transparent 5px),
+      radial-gradient(circle at 10px calc(100% - 9px), #4d3b1b 0 2.4px, #e9dcb6 3.2px 4px, transparent 5px), radial-gradient(circle at calc(100% - 10px) calc(100% - 9px), #4d3b1b 0 2.4px, #e9dcb6 3.2px 4px, transparent 5px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 3px), linear-gradient(180deg, #cdbb8f, #ab9665);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -2px 2px rgba(60,38,8,0.35), 0 0 0 1px #1a0c04, 0 2px 4px rgba(0,0,0,0.5); }
+  html[data-skin="solid"] .tv-submit-text, html[data-skin="solid"] .tv-submit-or { opacity: 1; }
+  html[data-skin="solid"] .tv-submit-btn { border: 1px solid #3a2410; background: linear-gradient(180deg, #f7edd2, #dcc798); color: #2b1a0a; font-weight: 700; }
+  html[data-skin="solid"] .tv-submit a:hover, html[data-skin="solid"] .tv-submit a:focus-visible { color: #000; }
+
+  /* Fullscreen keeps the compact deck: materials only. */
+  html[data-skin="solid"] #tv.is-fullscreen { border: 0; }
+  html[data-skin="solid"] #tv.is-fullscreen #bezel { padding: 6px; }
+  html[data-skin="solid"] #tv.is-fullscreen #channel-buttons { padding: 4px 3px; }
+  @media (min-width: 901px) { html[data-skin="solid"] #tv.is-fullscreen #channel-buttons .chbtn { width: auto; }
+    html[data-skin="solid"] #tv.is-fullscreen #channel-buttons { gap: 8px; max-width: none; margin: 0 8px; } }
+  html[data-skin="solid"] #tv.is-fullscreen #tune-btn { width: 36px; height: 36px; }
+  html[data-skin="solid"] #tv.is-fullscreen .chbtn.on::after { bottom: 2px; height: 2px; }
+
+  @media (max-width: 900px) { html[data-skin="solid"] #progress-track { --wave-h: 38px; } }
+  @media (max-height: 500px) { html[data-skin="solid"] #progress-track { --wave-h: 16px; } html[data-skin="solid"] #tv.is-fullscreen #content { padding-top: 10px; padding-bottom: 8px; }
+    html[data-skin="solid"] #screen:not(.rw) #now-next-later { display: none !important; } html[data-skin="solid"] #screen:not(.rw) { --fs-title: 22px; --fs-line2: 14px; } html[data-skin="solid"] #body-area .story-hint { margin-top: 7px !important; padding: 3px 9px; } }
+  /* Small screens: a long story trims itself so the wave and the ticker stay on the picture. */
+  @media (max-width: 900px), (max-height: 500px) {
+    html[data-skin="solid"] #content > div:first-of-type > div:first-child { flex-shrink: 0; } html[data-skin="solid"] #live-text { white-space: nowrap; }
+    html[data-skin="solid"] #story-dots { min-width: 0; margin-left: 10px; overflow: hidden; } html[data-skin="solid"] #content > div:has(> #ticker) { flex-shrink: 0; }
+    html[data-skin="solid"] #screen:not(.rw) #now-next-later > div:first-child { display: none !important; }   /* the headline above already says it */
+    html[data-skin="solid"] #screen:not(.rw) #now-next-later > div > span:last-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html[data-skin="solid"] #story-open-target > .story-title, html[data-skin="solid"] #story-open-target > .story-title ~ div:not(.mono) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    html[data-skin="solid"] #story-open-target > .mono:not(.story-hint) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html[data-skin="solid"] #content:has(.spot-submit, .bulletin-tune) #now-next-later { display: none !important; }
+    html[data-skin="solid"] :is(.spot-submit, .bulletin-tune) { margin-top: 8px; }
+  }
+  @media (max-width: 640px) {
+    html[data-skin="solid"] #progress-track { --wave-h: 15px; }
+    html[data-skin="solid"] #screen:not(.rw) #body-area { margin-top: 6px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) { padding: 20px 14px 16px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen)::after { box-shadow: inset 0 2px 1px rgba(255,224,178,0.62), inset 0 -3px 4px rgba(0,0,0,0.6), inset 0 0 0 6px rgba(255,186,116,0.10), inset 0 0 0 7px rgba(18,7,1,0.72), inset 0 0 0 8px rgba(255,204,144,0.20); }
+    html[data-skin="solid"] #tv:not(.is-fullscreen)::before { background: linear-gradient(180deg, rgba(255,222,176,0.34), rgba(0,0,0,0.12) 70%, rgba(0,0,0,0.5)), var(--wood) 0 -90px / 820px auto; }
+    html[data-skin="solid"] .antenna { width: 190px; }
+    html[data-skin="solid"] .stand1 { width: calc(100% - 50px); background-size: 62px 100%; }
+    html[data-skin="solid"] #tv-tagline { font-size: 9px; }
+    html[data-skin="solid"] #tv-tagline .solid-only { display: none; }
+    html[data-skin="solid"] #tv-logo { padding: 7px 12px 7px 16px; letter-spacing: 0.14em !important; }
+    html[data-skin="solid"] .ph-solid .k { display: none; }
+    html[data-skin="solid"] #ph-badge .ph-solid, html[data-skin="solid"] #il-badge { height: 28px !important; padding: 0 8px !important; gap: 5px !important; }
+    html[data-skin="solid"] #tv-header-row { padding: 0 !important; }
+    html[data-skin="solid"] #tv-right-group { gap: 10px !important; }
+    html[data-skin="solid"] #tv-readout { margin-right: auto; }
+    html[data-skin="solid"] #skin-btn, html[data-skin="solid"] #fullscreen-btn, html[data-skin="solid"] #gear { width: 34px; height: 34px; }
+    html[data-skin="solid"] #star-link { padding: 9px 7px !important; font-size: 12px !important; }
+    html[data-skin="solid"] #clock { padding: 6px 7px; font-size: 10.5px !important; letter-spacing: 0 !important; }
+    html[data-skin="solid"] #onair { padding: 6px 7px; letter-spacing: 0.02em !important; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #bezel { padding: 8px 8px 10px; border-width: 2px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #content { padding: 15px 19px 12px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) :is(#settings-overlay, #ad-break) { padding: 16px 20px 14px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) :is(#guide-top, #reader-top) { padding: 14px 20px 8px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) :is(#reader-body, #reader-footer) { padding-left: 20px; padding-right: 20px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) .guide-row { padding-left: 17px; padding-right: 20px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) .sp-top { padding: 16px 20px 6px; } html[data-skin="solid"] #tv:not(.is-fullscreen) .sp-body { padding-left: 20px; padding-right: 20px; } html[data-skin="solid"] #tv:not(.is-fullscreen) .sp-foot { padding: 8px 22px 20px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) .ot-top { padding: 14px 16px 4px 20px; } html[data-skin="solid"] #tv:not(.is-fullscreen) .so-stage { top: 24%; bottom: 17%; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #controls { padding: 12px 9px; gap: 10px 9px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #controls::before, html[data-skin="solid"] #tv:not(.is-fullscreen) #controls::after { display: none; }
+    html[data-skin="solid"] #channel-buttons { gap: 9px 8px !important; }
+    html[data-skin="solid"] #controls .chbtn { flex-basis: calc(33.333% - 6px); }
+    html[data-skin="solid"] #watch-btn { order: 1; }
+    html[data-skin="solid"] #power-btn { width: 40px !important; height: 40px !important; margin-left: 3px; }
+    html[data-skin="solid"] .chbtn.on::after { bottom: 3px; height: 2px; }
+  }
+  /* Small tablets: the clock and buttons take a second row instead of pushing the page wider than the screen. */
+  @media (min-width: 641px) and (max-width: 800px) {
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #tv-header-row { flex-wrap: wrap; row-gap: 10px; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #tv-right-group { width: 100%; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #tv-readout { margin-right: auto; }
+    html[data-skin="solid"] #screen:not(.rw) #now-next-later > div:last-child { display: none !important; }
+  }
+  /* Tablets: even rows of keys, no stragglers. */
+  @media (min-width: 641px) and (max-width: 900px) {
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #channel-buttons { flex: 1 1 100%; display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px !important; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) .chbtn { width: auto; justify-content: center; }
+  }
+  @media (min-width: 801px) and (max-width: 900px) { html[data-skin="solid"] #tv:not(.is-fullscreen) #channel-buttons { grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr)); } }
+  @media (min-width: 801px) and (max-width: 880px) {
+    html[data-skin="solid"] #ph-badge .il-long { display: none; }
+    html[data-skin="solid"] :is(#clock, #onair) { letter-spacing: 0 !important; }
+  }
+  @media (max-width: 400px) {
+    html[data-skin="solid"] #guide-btn, html[data-skin="solid"] #ontv-btn { padding-left: 8px !important; padding-right: 8px !important; }
+    html[data-skin="solid"] #tune-btn { margin: 0; }
+  }
+  /* 380px and under (most Android phones are 360): shorter badge, and ON AIR becomes its red lamp. The words are on the picture already. */
+  @media (max-width: 380px) {
+    html[data-skin="solid"] #ph-badge .il-long { display: none; }
+    html[data-skin="solid"] .ph-solid .k { display: block; font-size: 7.5px; letter-spacing: 0.04em; }
+    html[data-skin="solid"] .ph-solid .t { gap: 2px; }
+    html[data-skin="solid"] #onair:not([style*="none"]) { width: 21px; padding: 6px 0 6px 7px; overflow: hidden; letter-spacing: 1em !important; }
+    html[data-skin="solid"] #screen:not(.rw) #now-next-later > div:last-child { display: none !important; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #controls { padding: 12px 7px; gap: 10px 7px; }
+  }
+  @media (max-width: 358px) {
+    html[data-skin="solid"] #screen:not(.rw) #now-next-later { display: none !important; }
+    html[data-skin="solid"] #body-area:has(.spot-submit) .story-hint { display: none; }   /* the card itself still opens */
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #controls { gap: 9px 5px; }
+    html[data-skin="solid"] #guide-btn, html[data-skin="solid"] #ontv-btn { padding-left: 5px !important; padding-right: 5px !important; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #speed-btn { min-width: 34px; padding-left: 4px !important; padding-right: 4px !important; }
+    html[data-skin="solid"] #power-btn { margin-left: 1px; }
+  }
+  @media (max-width: 340px) {
+    html[data-skin="solid"] #tv:not(.is-fullscreen) #controls { padding-left: 5px; padding-right: 5px; }
+    html[data-skin="solid"] #story-open-target > .story-title ~ div:not(.mono) { -webkit-line-clamp: 1; }
+    html[data-skin="solid"] #ontv-btn { font-size: 9.5px !important; }
+    html[data-skin="solid"] #body-area:has(.bulletin-tune) .story-title ~ div:not(.mono) { display: none; }
+    html[data-skin="solid"] #tune-btn { width: 40px; height: 40px; }
+    html[data-skin="solid"] #tv-right-group { gap: 8px !important; }
+    html[data-skin="solid"] #tv-readout { gap: 2px; padding: 2px; }
+  }
+  /* Fullscreen on an upright phone: STOP and the keys on one row, the rest on a second, so nothing runs off the edge. */
+  @media (max-width: 640px) {
+    html[data-skin="solid"] #tv.is-fullscreen #controls { flex-wrap: wrap; justify-content: center; gap: 9px; padding: 8px 8px 10px; }
+    html[data-skin="solid"] #tv.is-fullscreen #channel-buttons { flex: 1 1 calc(100% - 100px); }
+  }
+  /* A phone on its side has very little height: one line each, and the channel's own name stands in for the label above the headline. */
+  @media (max-height: 500px) {
+    html[data-skin="solid"] #tv.is-fullscreen #story-open-target > .story-title, html[data-skin="solid"] #tv.is-fullscreen #story-open-target > .story-title ~ div:not(.mono) { -webkit-line-clamp: 1; }
+    html[data-skin="solid"] #tv.is-fullscreen .spot-submit { display: none; }
+    html[data-skin="solid"] #tv.is-fullscreen #body-area:has(.bulletin-tune) .story-title ~ div:not(.mono) { display: none; }
+    /* Big phones are over 900px wide on their side and would get the two-row desktop deck: keep the one-row strip. */
+    html[data-skin="solid"] #tv.is-fullscreen #tv-header-row { margin-bottom: 5px !important; }
+    html[data-skin="solid"] #tv.is-fullscreen #controls { flex-wrap: nowrap; padding: 5px 9px; margin-top: 5px; }
+    html[data-skin="solid"] #tv.is-fullscreen #channel-buttons { display: flex !important; flex: 1 1 auto; gap: 6px !important; margin: 0; }
+    html[data-skin="solid"] #tv.is-fullscreen #channel-buttons .chbtn { flex: 0 0 52px; width: 52px; height: 44px; min-height: 0; padding: 4px 2px; gap: 1px; }
+    html[data-skin="solid"] #tv.is-fullscreen #channel-buttons .chbtn .name { font-size: 7.5px; } html[data-skin="solid"] #tv.is-fullscreen #channel-buttons .chbtn .num { font-size: 8px; }
+    html[data-skin="solid"] #tv.is-fullscreen #power-btn { width: 36px !important; height: 36px !important; flex: 0 0 auto; }
+  }
+  @media (max-height: 370px) {
+    html[data-skin="solid"] #progress-track { --wave-h: 12px; }
+    html[data-skin="solid"] #tv.is-fullscreen #screen:not(.rw) #content { padding-top: 7px; padding-bottom: 5px; }
+    html[data-skin="solid"] #tv.is-fullscreen #screen:not(.rw) #story-open-target > .mono:has(+ .story-title) { display: none; }
+    html[data-skin="solid"] #tv.is-fullscreen #screen:not(.rw) #content > div:has(> #ticker) { margin-top: 4px !important; padding-top: 3px !important; }
+    html[data-skin="solid"] #tv.is-fullscreen #screen:not(.rw) #progress-track { margin-top: 4px !important; }
+    html[data-skin="solid"] #tv.is-fullscreen #body-area { margin-top: 2px !important; }
+    html[data-skin="solid"] #tv.is-fullscreen #body-area .story-hint { margin-top: 5px !important; padding: 2px 8px; }
+  }
+  @media (max-height: 345px) { html[data-skin="solid"] #tv.is-fullscreen #body-area:has(.bulletin-tune) .story-title ~ div { display: none !important; } html[data-skin="solid"] #tv.is-fullscreen .bulletin-tune { margin-top: 4px; padding: 4px 12px; min-height: 0; } html[data-skin="solid"] #tv.is-fullscreen #body-area .story-hint { display: none; } }
+  /* iPhone on its side: keep the set clear of the notch and the home bar. */
+  @media (orientation: landscape) {
+    html[data-skin="solid"] #tv.is-fullscreen { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+    html[data-skin="solid"] body:not(.tv-fullscreen-active) { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  }
+  @media (orientation: landscape) and (max-width: 960px) and (max-height: 500px) {
+    html[data-skin="solid"] #ph-badge .il-long, html[data-skin="solid"] #il-badge .il-long, html[data-skin="solid"] #il-badge .il-label { display: none !important; }
+    html[data-skin="solid"] :is(#clock, #onair) { letter-spacing: 0 !important; }
+  }
+  @media (orientation: landscape) and (max-width: 835px) and (max-height: 500px) {
+    html[data-skin="solid"] #tv-logo { letter-spacing: 0.08em !important; }
+    html[data-skin="solid"] #tv-right-group { gap: 8px !important; } html[data-skin="solid"] #tv-readout > * { padding-left: 6px !important; padding-right: 6px !important; }
+  }
+  /* Fingers: Apple asks for 44px. The round buttons keep their size and take taps from a wider ring. */
+  @media (pointer: coarse) {
+    html[data-skin="solid"] :is(#skin-btn, #fullscreen-btn, #gear)::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+    html[data-skin="solid"] #star-link { position: relative; } html[data-skin="solid"] #star-link::after { content: ""; position: absolute; inset: -8px 0; }
+    html[data-skin="solid"] #tv:not(.is-fullscreen) :is(#watch-btn, #guide-btn, #ontv-btn, #speed-btn, .chbtn) { min-height: 44px; }
+    html[data-skin="solid"] #tune-btn { width: 44px; height: 44px; }
+    html[data-skin="solid"] #power-btn { position: relative; } html[data-skin="solid"] #power-btn::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+  }
+  @media (pointer: coarse) and (min-width: 359px) { html[data-skin="solid"] #tv:not(.is-fullscreen) #speed-btn { min-width: 42px; } }
+  @media (prefers-reduced-motion: reduce) { html[data-skin="solid"][data-fx] body::before { animation: none; } html[data-skin="solid"] #tune-btn::after { transition: none; } }
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true" focusable="false"><clipPath id="solid-crt" clipPathUnits="objectBoundingBox"><path d="M.062,.028 C.3,-.007 .7,-.007 .938,.028 C.966,.032 .98,.052 .984,.095 C1.005,.34 1.005,.66 .984,.905 C.98,.948 .966,.968 .938,.972 C.7,1.007 .3,1.007 .062,.972 C.034,.968 .02,.948 .016,.905 C-.005,.66 -.005,.34 .016,.095 C.02,.052 .034,.032 .062,.028Z"/></clipPath></svg>
 
 <div class="antenna" id="antenna">
   <div class="antenna-arm antenna-left"></div>
@@ -1143,17 +1476,19 @@ html[data-fx="beam"] body::before, html[data-fx="beam"] #screen::before { backgr
   <div class="antenna-base"></div>
 </div>
 <div id="tv">
-  <div id="tv-tagline">DEV·TV for developers</div>
+  <div id="tv-tagline"><span class="tl">DEV·TV for developers<span class="solid-only"> • Solid State Color</span></span></div>
   <div id="tv-header-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding:0 4px;">
     <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
       <span id="tv-logo" style="flex-shrink:0;">DEV·TV</span>
-      <a id="ph-badge" href="https://www.producthunt.com/products/dev-tv?launch=dev-tv&amp;utm_source=badge-top-post-badge&amp;utm_medium=badge&amp;utm_campaign=badge-dev-tv" target="_blank" rel="noopener noreferrer" title="#5 Product of the Day on Product Hunt" aria-label="#5 Product of the Day on Product Hunt" style="display:inline-flex; align-items:center; line-height:0; flex-shrink:0;"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1260239&amp;theme=dark&amp;period=daily" alt="DEV·TV - #5 Product of the Day | Product Hunt" style="height:32px; width:auto; opacity:0.9;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.9"></a>
+      <a id="ph-badge" href="https://www.producthunt.com/products/dev-tv?launch=dev-tv&amp;utm_source=badge-top-post-badge&amp;utm_medium=badge&amp;utm_campaign=badge-dev-tv" target="_blank" rel="noopener noreferrer" title="#5 Product of the Day on Product Hunt" aria-label="#5 Product of the Day on Product Hunt" style="display:inline-flex; align-items:center; line-height:0; flex-shrink:0;"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1260239&amp;theme=dark&amp;period=daily" alt="DEV·TV - #5 Product of the Day | Product Hunt" style="height:32px; width:auto; opacity:0.9;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.9"><span class="solid-only ph-solid" aria-hidden="true"><span style="font-size:14px;">🏅</span><span class="t"><span class="k">Product Hunt</span><span class="v">#5<span class="il-long"> Product of the Day</span></span></span></span></a>
       <a id="il-badge" href="https://www.indieneed.com/weekly-winners" target="_blank" rel="noopener noreferrer" title="#1 on IndieLink" aria-label="#1 on IndieLink" style="display:inline-flex; align-items:center; gap:8px; height:32px; box-sizing:border-box; padding:0 12px; border:1px solid rgba(255,255,255,0.18); border-radius:8px; background:rgba(255,255,255,0.04); color:#f5f5f7; text-decoration:none; flex-shrink:0; opacity:0.9; line-height:1;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.9"><span aria-hidden="true" style="font-size:14px; line-height:1;">🏆</span><span style="display:flex; flex-direction:column; gap:2px;"><span class="mono il-label" style="font-size:8px; letter-spacing:0.12em; color:#8a8a92; text-transform:uppercase;">IndieLink</span><span class="il-text" style="font-size:11px; font-weight:700; letter-spacing:0.02em;">#1<span class="il-long"> Product</span></span></span></a>
     </div>
     <div id="tv-right-group" style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
+      <span id="tv-readout">
       <span id="clock" class="mono" style="font-size:11px; white-space:nowrap; flex-shrink:0;"></span>
       <span id="onair" class="mono" style="font-size:10px; color:#ff5c5c; letter-spacing:0.1em; display:none; white-space:nowrap;">● ON AIR</span>
       <a id="star-link" href="https://github.com/shouvik12/devtv" target="_blank" rel="noopener noreferrer" title="Star DEV·TV on GitHub" aria-label="Star DEV·TV on GitHub" class="mono" style="color:var(--accent); font-size:12px; line-height:1; text-decoration:none; padding:14px 10px; border:1px solid var(--star-edge); border-radius:4px; white-space:nowrap; display:inline-flex; align-items:center; gap:5px;">★ Star</a>
+      </span>
       <button id="skin-btn" class="btn" title="Change TV skin" aria-label="Change TV skin" style="background:none; border:none; padding:2px; line-height:1;"><span class="skin-dot"></span></button>
       <button id="fullscreen-btn" class="btn" title="Fullscreen" style="background:none; border:none; padding:2px; font-size:13px; line-height:1;">⛶</button>
       <button id="gear" class="btn" style="background:none; border:none; padding:2px; font-size:13px; line-height:1;">⚙</button>
@@ -1259,7 +1594,7 @@ html[data-fx="beam"] body::before, html[data-fx="beam"] #screen::before { backgr
           <div style="display:flex; gap:10px; font-size:var(--fs-sched);"><span class="mono" style="color:#8a8a92; width:3.6em; flex-shrink:0;">LATER</span><span id="later-text" style="color:#a8a8b0;"></span></div>
         </div>
 
-        <div style="height:3px; background:#1c1c20; z-index:1; margin-top:8px; border-radius:2px; overflow:hidden;">
+        <div id="progress-track" style="height:3px; background:#1c1c20; z-index:1; margin-top:8px; border-radius:2px; overflow:hidden;">
           <div id="progress-bar" style="height:100%; width:0%; transition:width 0.1s linear; border-radius:2px;"></div>
         </div>
 
@@ -1278,6 +1613,7 @@ html[data-fx="beam"] body::before, html[data-fx="beam"] #screen::before { backgr
     <button id="guide-btn" class="btn mono" title="Channel guide (G)" aria-label="Open channel guide" style="padding:9px 10px; border-radius:6px; border:1px solid #000; border-top:1px solid var(--key-edge); background:linear-gradient(180deg, var(--key-top), var(--key-bot)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.4); color:var(--key-ink); font-size:11px; font-weight:600;">GUIDE</button>
     <button id="ontv-btn" class="btn mono" title="Put any developer on TV" aria-label="YOU ON TV: put a developer on air" style="padding:9px 10px; border-radius:6px; border:1px solid #000; border-top:1px solid var(--key-edge); background:linear-gradient(180deg, var(--key-top), var(--key-bot)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.4); color:var(--key-ink); font-size:11px; font-weight:600;">★ YOU ON TV</button>
     <button id="speed-btn" class="btn mono" title="Playback speed" style="padding:9px 10px; border-radius:6px; border:1px solid #000; border-top:1px solid var(--key-edge); background:linear-gradient(180deg, var(--key-top), var(--key-bot)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.4); color:var(--key-ink); font-size:11px; font-weight:600;">1×</button>
+    <button id="tune-btn" class="solid-only btn" title="Tuning dial: click for the next channel, drag or scroll to tune" aria-label="Tuning dial: next channel"></button>
     <button id="power-btn" class="round-btn btn" title="Turn TV off">⏻</button>
   </div>
   <div id="tv-submit" class="tv-submit">
@@ -3768,6 +4104,7 @@ let adsEnabled = (() => { try { return localStorage.getItem(ADS_KEY) !== "off"; 
 const SKIN_KEY = "devtv-skin";
 
 const SKINS = [
+  { id: "solid",    name: "Solid State", wide: true, cab: "linear-gradient(180deg,#8a5632,#5a3319)", edge: "#cdb98a", tube: "#10262b" },
   { id: "graphite", name: "Graphite", cab: "linear-gradient(135deg,#2e2e33,#0e0e10)", edge: "#a67c3d", tube: "#14161a" },
   { id: "walnut",   name: "Walnut",   cab: "linear-gradient(135deg,#6a4023,#2f190b)", edge: "#c9a24d", tube: "#14161a" },
   { id: "cream",    name: "Cream",    cab: "linear-gradient(135deg,#f1e8d1,#c6b995)", edge: "#a89a77", tube: "#1b1d21" },
@@ -3779,7 +4116,16 @@ const SKINS = [
   { id: "sky",        name: "Sky",        cab: "linear-gradient(135deg,#e2eef8,#a9c5de)", edge: "#8eaac4", tube: "#1b1d21" },
 ];
 
-let skinId = (() => { try { const v = localStorage.getItem(SKIN_KEY); return SKINS.some(s => s.id === v) ? v : "graphite"; } catch (e) { return "graphite"; } })();
+// ?skin=solid (or any skin id) in the address opens the TV in that skin, so a shared link shows it. It becomes the
+// saved choice only for someone who has never picked one; anyone else sees it for this visit and keeps their own.
+const isSkin = (id) => SKINS.some(s => s.id === id);
+let skinId = (() => {
+  let saved = null;
+  try { saved = localStorage.getItem(SKIN_KEY); } catch (e) {}
+  const linked = (location.search.match(/[?&]skin=([a-z]+)/) || [])[1];
+  if (isSkin(linked)) { if (!isSkin(saved)) { try { localStorage.setItem(SKIN_KEY, linked); } catch (e) {} } return linked; }
+  return isSkin(saved) ? saved : "graphite";
+})();
 
 document.documentElement.setAttribute("data-skin", skinId);
 
@@ -3788,12 +4134,47 @@ function setSkin(id) {
   skinId = id;
   document.documentElement.setAttribute("data-skin", id);
   try { localStorage.setItem(SKIN_KEY, id); } catch (e) {}
+  // Once they pick for themselves, the link's skin should not come back on reload.
+  try { const u = new URL(location.href); if (u.searchParams.has("skin")) { u.searchParams.delete("skin"); history.replaceState(history.state, "", u); } } catch (e) {}
   render();
 }
 
 function cycleSkin() {
   const i = SKINS.findIndex(s => s.id === skinId);
   setSkin(SKINS[(i + 1) % SKINS.length].id);
+}
+
+/* Solid State skin: the waveform behind the progress bar, and the tuning dial. */
+// The wave is drawn from the headline itself, so every story has its own and the same story always looks the same.
+let waveFor = null;
+function solidSync(channels, story) {
+  if (skinId !== "solid") return;
+  const dial = document.getElementById("tune-btn");
+  dial.style.setProperty("--turn", (channels.length > 1 ? -140 + 280 * channelIdx / (channels.length - 1) : 0) + "deg");
+  const text = story ? String(story.title) : "";
+  if (text === waveFor) return;
+  waveFor = text;
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  const bursts = Array.from({ length: 11 }, (_, i) => ({ at: 0.04 + 0.92 * (i + rnd() * 0.8) / 11, tall: 0.26 + 0.5 * rnd() + (i % 3 === 1 ? 0.3 : 0), wide: 0.018 + 0.02 * rnd() }));
+  let d = "";
+  for (let i = 0; i < 150; i++) {
+    const x = (i + 0.5) / 150;
+    const a = bursts.reduce((m, b) => Math.max(m, b.tall * Math.exp(-(((x - b.at) / b.wide) ** 2))), 0) * (0.78 + 0.22 * rnd());
+    const half = Math.max(2.6, Math.min(48, a * 48));
+    d += `M${i * 4 + 2} ${(50 - half).toFixed(1)}V${(50 + half).toFixed(1)}`;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 100" preserveAspectRatio="none"><path d="${d}" stroke="#000" stroke-width="2.3"/></svg>`;
+  document.getElementById("progress-track").style.setProperty("--wave", `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / 100% 100% no-repeat`);
+}
+
+function tuneBy(step) {
+  const n = getChannels().length;
+  if (n > 1) manualChangeChannel((channelIdx + step + n) % n);
+  // In fullscreen the keys scroll sideways: bring the lit one into view.
+  const row = document.getElementById("channel-buttons"), key = row.querySelector(".on");
+  if (key && row.scrollWidth > row.clientWidth) row.scrollLeft += key.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - key.offsetWidth) / 2;
 }
 
 /* Per-channel and README caching in localStorage. */
@@ -5435,6 +5816,7 @@ function render() {
       b.setAttribute("aria-pressed", String(s.id === skinId));
       b.setAttribute("aria-label", s.name + " skin");
       b.innerHTML = `<span class="skin-prev" style="background:${s.cab}; border-color:${s.edge};"><span style="background:${s.tube};"></span></span><span class="mono skin-name">${s.name}</span>`;
+      if (s.wide) b.style.gridColumn = "1 / -1";
       b.onclick = () => setSkin(s.id);
       grid.appendChild(b);
     });
@@ -5458,6 +5840,7 @@ function render() {
   document.getElementById("speed-btn").textContent = speed + "×";
 
   const hasStories = channel.status === "ready" && channel.stories.length > 0;
+  solidSync(channels, hasStories ? channel.stories[storyIdx % channel.stories.length] : null);
 
   // The boot static loops forever until something explicitly clears it.
   // If nobody has clicked a channel yet, reveal it the moment the channel
@@ -5756,6 +6139,26 @@ document.getElementById("close-guide").onclick = closeGuide;
 document.getElementById("speed-btn").onclick = cycleSpeed;
 
 document.getElementById("power-btn").onclick = togglePower;
+
+// Click or tap for the next channel. Dragging turns the dial: right or up for the next channel, left or down for the one before.
+const tuneBtn = document.getElementById("tune-btn");
+let tuneDrag = null, tuneAt = 0;
+tuneBtn.addEventListener("pointerdown", (e) => { tuneDrag = { x: e.clientX, y: e.clientY, turned: false }; try { tuneBtn.setPointerCapture(e.pointerId); } catch (err) {} });
+tuneBtn.addEventListener("pointermove", (e) => {
+  if (!tuneDrag || tuneDrag.done) return;
+  const by = (e.clientX - tuneDrag.x) - (e.clientY - tuneDrag.y);
+  if (Math.abs(by) < 24) return;
+  tuneDrag = { x: e.clientX, y: e.clientY, turned: true };
+  tuneBy(by > 0 ? 1 : -1);
+});
+["pointerup", "pointercancel"].forEach(t => tuneBtn.addEventListener(t, () => { const turned = tuneDrag && tuneDrag.turned; tuneDrag = turned ? { done: true } : null; if (turned) setTimeout(() => { tuneDrag = null; }, 60); }));
+tuneBtn.onclick = () => { if (tuneDrag && tuneDrag.done) { tuneDrag = null; return; } tuneBy(1); };
+document.getElementById("tune-btn").addEventListener("wheel", (e) => {
+  e.preventDefault();
+  if (Date.now() - tuneAt < 220 || !(e.deltaY || e.deltaX)) return;
+  tuneAt = Date.now();
+  tuneBy((e.deltaY || e.deltaX) > 0 ? 1 : -1);
+}, { passive: false });
 
 // 2026 REWIND: the TV starts there on New Year's Eve and New Year's Day, and ?rewind in the address
 // opens it any day (switching it back on if this viewer had turned it off).
